@@ -1,0 +1,16 @@
+[
+  {
+    "id": "rute-kopi",
+    "nama": "Jelajah Kopi Lereng Merbabu",
+    "deskripsi": "Rute menyusuri perkebunan rakyat dan kedai kopi dari dusun-dusun Desa Polobogo.",
+    "warna": "#A9714A",
+    "titik": ["umkm-001", "umkm-003"]
+  },
+  {
+    "id": "rute-kuliner",
+    "nama": "Rute Kuliner & Hasil Bumi",
+    "deskripsi": "Menjelajahi kelezatan durian, keripik singkong renyah, dan agrowisata lemon.",
+    "warna": "#C0521F",
+    "titik": ["umkm-005", "umkm-003", "umkm-002"]
+  }
+]

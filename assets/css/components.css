@@ -1,0 +1,338 @@
+/* BUTTONS */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all var(--transition-normal);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-shadow);
+  color: var(--color-white);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background-color: var(--color-roast);
+  color: var(--color-white);
+}
+
+.btn-accent:hover {
+  background-color: var(--color-roast-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-leaf {
+  background-color: var(--color-leaf);
+  color: var(--color-white);
+}
+
+.btn-leaf:hover {
+  background-color: var(--color-leaf-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: var(--color-white);
+}
+
+.btn-whatsapp:hover {
+  background-color: #128C7E;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+}
+
+/* BADGES & CHIPS */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-body);
+}
+
+/* CARDS */
+.card {
+  background-color: var(--color-paper-light);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-roast);
+}
+
+/* UMKM CARD (LIST & HIGHLIGHT) */
+.umkm-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.umkm-card-img {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background-color: var(--color-mist);
+}
+
+.umkm-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.umkm-card:hover .umkm-card-img img {
+  transform: scale(1.08);
+}
+
+.umkm-card-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1;
+  box-shadow: var(--shadow-sm);
+}
+
+.umkm-card-content {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.umkm-card-dusun {
+  font-size: 0.8rem;
+  color: var(--color-roast);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.umkm-card-title {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.umkm-card-tagline {
+  font-size: 0.9rem;
+  color: rgba(74, 52, 40, 0.8);
+  margin-bottom: 1.25rem;
+  flex-grow: 1;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.umkm-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-mist);
+  margin-top: auto;
+}
+
+.umkm-card-price {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* CUSTOM LEAFLET STYLING (PETA HARTA KARUN STYLE) */
+.custom-leaflet-popup .leaflet-popup-content-wrapper {
+  background-color: var(--color-paper-light);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  padding: 0;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.custom-leaflet-popup .leaflet-popup-content {
+  margin: 0;
+  width: 280px !important;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+}
+
+.popup-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-img {
+  height: 120px;
+  background-color: var(--color-mist);
+  position: relative;
+}
+
+.popup-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popup-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.popup-info {
+  padding: 1rem;
+}
+
+.popup-dusun {
+  font-size: 0.75rem;
+  color: var(--color-roast);
+  font-weight: 600;
+}
+
+.popup-title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.popup-tagline {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  color: rgba(74, 52, 40, 0.8);
+}
+
+.popup-btn {
+  display: block;
+  text-align: center;
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.popup-btn:hover {
+  background-color: var(--color-roast);
+  color: var(--color-white);
+}
+
+.custom-leaflet-popup .leaflet-popup-close-button {
+  color: var(--color-white) !important;
+  z-index: 10;
+  font-size: 16px !important;
+  top: 6px !important;
+  right: 6px !important;
+}
+
+/* CUSTOM MARKER ANIMATION */
+@keyframes markerPulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 52, 40, 0.4);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 10px rgba(74, 52, 40, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(74, 52, 40, 0);
+  }
+}
+
+@keyframes activeMarkerPulse {
+  0% {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 0 rgba(169, 113, 74, 0.6);
+  }
+  50% {
+    transform: scale(1.45);
+    box-shadow: 0 0 0 15px rgba(169, 113, 74, 0);
+  }
+  100% {
+    transform: scale(1.3);
+    box-shadow: 0 0 0 0 rgba(169, 113, 74, 0);
+  }
+}
+
+.custom-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-ink);
+  color: var(--color-white);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+  cursor: pointer;
+}
+
+.custom-marker:not(.active) {
+  animation: markerPulse 3s ease-in-out infinite;
+}
+
+.custom-marker.active {
+  animation: activeMarkerPulse 1.5s ease-in-out infinite !important;
+  border-color: var(--color-roast) !important;
+  border-width: 3px !important;
+  z-index: 9999 !important;
+}
+
+/* MAP OVERLAYS AND LEAFLET ADJUSTMENTS */
+.leaflet-tile-pane {
+  filter: sepia(25%) saturate(80%) brightness(105%) contrast(95%);
+}
+
+.leaflet-container {
+  font-family: var(--font-body) !important;
+}

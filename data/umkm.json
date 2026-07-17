@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "portal": "Portal Ekonomi Map",
+    "desa": "Polobogo",
+    "kecamatan": "Getasan",
+    "kabupaten": "Semarang",
+    "provinsi": "Jawa Tengah",
+    "sumber": "Survei Lapangan KKN Semester 7",
+    "tanggal_update": "17 Juli 2026",
+    "koordinat_pusat": [-7.3508, 110.4552],
+    "zoom_default": 15
+  },
+  "kategori": [
+    { "id": "kopi", "label": "Kopi & Minuman", "warna": "#6B3F2A", "ikon": "☕" },
+    { "id": "kuliner", "label": "Kuliner", "warna": "#C0521F", "ikon": "🍽️" },
+    { "id": "kerajinan", "label": "Kerajinan", "warna": "#7B5EA7", "ikon": "🧶" },
+    { "id": "pertanian", "label": "Pertanian & Perkebunan", "warna": "#4A7C59", "ikon": "🌾" },
+    { "id": "jasa", "label": "Jasa & Lainnya", "warna": "#5B6E8C", "ikon": "🔧" }
+  ],
+  "dusun": [
+    "Polobogo", "Metes/Gompyong", "Sodong", "Clowok",
+    "Kebonpete", "Karangombo", "Blongoran", "Breyon", "Krasak"
+  ],
+  "umkm": [
+    {
+      "id": "umkm-001",
+      "nama": "Kopi Breyon Merbabu",
+      "kategori": "kopi",
+      "dusun": "Breyon",
+      "koordinat": [-7.3482, 110.4512],
+      "foto_utama": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      "galeri": [
+        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+      ],
+      "tagline": "Kopi robusta khas lereng Merbabu yang diproses dengan cara tradisional.",
+      "cerita": "Kopi Breyon Merbabu dirintis oleh Pak Warno sejak tahun 2015. Biji kopi dipetik langsung dari kebun rakyat di Dusun Breyon yang berada di ketinggian sekitar 750 mdpl. Dengan pengolahan pasca-panen secara manual (wet hulled & natural process), kopi ini menghasilkan cita rasa khas yang nutty, bold, dan memiliki keasaman yang rendah. Usaha ini memberdayakan para pemuda dusun untuk proses roasting dan pengemasan.",
+      "jam_operasional": {
+        "buka": "08:00",
+        "tutup": "21:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+      },
+      "kontak": {
+        "whatsapp": "6281234567890",
+        "telp": "6281234567890"
+      },
+      "harga_kisaran": "Rp 15.000 - Rp 45.000",
+      "produk_unggulan": "Kopi Robusta Breyon (Bubuk & Biji Sangrai)",
+      "pemilik": "Pak Warno",
+      "unggulan": true,
+      "aktif": true,
+      "tahun_berdiri": 2015
+    },
+    {
+      "id": "umkm-002",
+      "nama": "Sentra Durian Mbok Darmi",
+      "kategori": "kuliner",
+      "dusun": "Metes/Gompyong",
+      "koordinat": [-7.3532, 110.4578],
+      "foto_utama": "https://images.unsplash.com/photo-1628859942484-93ad377651a4?auto=format&fit=crop&w=800&q=80",
+      "galeri": [
+        "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80"
+      ],
+      "tagline": "Durian lokal asli Polobogo berkulit tipis dengan daging buah kuning tebal nan legit.",
+      "cerita": "Mbok Darmi telah menjual durian khas Polobogo selama lebih dari 20 tahun. Pohon durian miliknya tumbuh subur di Dusun Metes, menghasilkan buah berukuran sedang namun memiliki aroma yang sangat pekat serta rasa manis-pahit yang pas di lidah. Selain buah durian segar musiman, Mbok Darmi juga menyediakan olahan Ketan Durian Siram Santan yang selalu habis diburu pembeli dari luar kota Salatiga setiap akhir pekan.",
+      "jam_operasional": {
+        "buka": "09:00",
+        "tutup": "18:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+      },
+      "kontak": {
+        "whatsapp": "6289876543210",
+        "telp": ""
+      },
+      "harga_kisaran": "Rp 25.000 - Rp 100.000",
+      "produk_unggulan": "Durian Kupas Khas Polobogo & Ketan Durian",
+      "pemilik": "Mbok Darmi",
+      "unggulan": true,
+      "aktif": true,
+      "tahun_berdiri": 2002
+    },
+    {
+      "id": "umkm-003",
+      "nama": "Agrowisata Lemon & Tani Kuncen",
+      "kategori": "pertanian",
+      "dusun": "Polobogo",
+      "koordinat": [-7.3508, 110.4552],
+      "foto_utama": "https://images.unsplash.com/photo-1610832958506-ee563361f158?auto=format&fit=crop&w=800&q=80",
+      "galeri": [
+        "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80"
+      ],
+      "tagline": "Kebun edukasi lemon California bebas pestisida kimia di lereng Merbabu.",
+      "cerita": "Dikelola oleh Kelompok Tani Makmur Kuncen, agrowisata seluas 20 hektar ini memadukan konsep wisata alam dan pertanian modern. Selain memanen buah lemon segar sendiri, pengunjung juga diajarkan metode pembuatan pupuk organik cair dan teknik okulasi tanaman buah. Di sini juga dikembangkan beberapa lemon California unggulan yang memasok supermarket di Jawa Tengah.",
+      "jam_operasional": {
+        "buka": "08:00",
+        "tutup": "16:00",
+        "hari": ["Sabtu", "Minggu"]
+      },
+      "kontak": {
+        "whatsapp": "6285511223344",
+        "telp": "6285511223344"
+      },
+      "harga_kisaran": "Rp 10.000 - Rp 30.000",
+      "produk_unggulan": "Lemon California Organik (Petik Sendiri) & Bibit Lemon",
+      "pemilik": "Kelompok Tani Makmur Kuncen",
+      "unggulan": true,
+      "aktif": true,
+      "tahun_berdiri": 2019
+    },
+    {
+      "id": "umkm-004",
+      "nama": "Anyaman Bambu Mbah Sastro",
+      "kategori": "kerajinan",
+      "dusun": "Karangombo",
+      "koordinat": [-7.3562, 110.4495],
+      "foto_utama": "https://images.unsplash.com/photo-1606744824163-985d376605aa?auto=format&fit=crop&w=800&q=80",
+      "galeri": [],
+      "tagline": "Kerajinan anyaman bambu buatan tangan (besek, tampah, kukusan) kualitas kokoh.",
+      "cerita": "Mbah Sastro adalah salah satu pengrajin anyaman bambu tertua di Dusun Karangombo yang masih aktif melestarikan kerajinan lokal ini. Berbekal bambu apus yang tumbuh melimpah di sekitar dusun, beliau menganyam berbagai perlengkapan rumah tangga tradisional secara manual. Produk anyaman buatannya terkenal sangat rapi, kokoh, dan bebas dari zat pemutih kimia, sehingga sangat aman digunakan untuk makanan (seperti besek wadah daging kurban).",
+      "jam_operasional": {
+        "buka": "07:00",
+        "tutup": "16:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+      },
+      "kontak": {
+        "whatsapp": "6287711223344",
+        "telp": ""
+      },
+      "harga_kisaran": "Rp 5.000 - Rp 35.000",
+      "produk_unggulan": "Besek Makanan Ramah Lingkungan & Tampah Bambu",
+      "pemilik": "Mbah Sastro",
+      "unggulan": false,
+      "aktif": true,
+      "tahun_berdiri": 1985
+    },
+    {
+      "id": "umkm-005",
+      "nama": "Keripik Singkong Renyah Bu Sri",
+      "kategori": "kuliner",
+      "dusun": "Clowok",
+      "koordinat": [-7.3458, 110.4595],
+      "foto_utama": "https://images.unsplash.com/photo-1566478989037-eec170784d20?auto=format&fit=crop&w=800&q=80",
+      "galeri": [],
+      "tagline": "Keripik singkong tradisional aneka rasa, super renyah tanpa bahan pengawet.",
+      "cerita": "Keripik singkong Bu Sri diproduksi berskala rumah tangga di Dusun Clowok. Menggunakan singkong mentega hasil panen perkebunan warga Polobogo yang bertekstur empuk, singkong diiris tipis secara presisi dan digoreng dengan minyak kelapa pilihan. Bu Sri menawarkan varian rasa original asin gurih, pedas manis balado, dan rasa keju yang disukai anak-anak sekolah sekitar Getasan.",
+      "jam_operasional": {
+        "buka": "08:00",
+        "tutup": "17:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+      },
+      "kontak": {
+        "whatsapp": "6282233445566",
+        "telp": "6282233445566"
+      },
+      "harga_kisaran": "Rp 5.000 - Rp 15.000",
+      "produk_unggulan": "Keripik Singkong Rasa Original & Balado Pedas Manis",
+      "pemilik": "Ibu Sri",
+      "unggulan": false,
+      "aktif": true,
+      "tahun_berdiri": 2012
+    },
+    {
+      "id": "umkm-006",
+      "nama": "Bengkel Las Polobogo Jaya",
+      "kategori": "jasa",
+      "dusun": "Sodong",
+      "koordinat": [-7.3512, 110.4468],
+      "foto_utama": "https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=80",
+      "galeri": [],
+      "tagline": "Jasa las listrik panggilan untuk teralis, kanopi, pintu besi, dan perbaikan alat tani.",
+      "cerita": "Bengkel Las Polobogo Jaya yang berlokasi di Dusun Sodong ini digawangi oleh Mas Joko, seorang lulusan SMK teknik mesin setempat. Bengkel ini melayani pembuatan pagar rumah, kanopi, teralis, pintu besi, hingga reparasi alat-alat pertanian warga desa seperti cangkul, bajak, dan sabit. Mas Joko juga melayani panggilan langsung ke rumah warga di sekitar Kecamatan Getasan untuk pengerjaan las cepat.",
+      "jam_operasional": {
+        "buka": "08:00",
+        "tutup": "17:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+      },
+      "kontak": {
+        "whatsapp": "6289988776655",
+        "telp": "6289988776655"
+      },
+      "harga_kisaran": "Rp 50.000 - Rp 2.500.000",
+      "produk_unggulan": "Jasa Las Kanopi & Reparasi Alat Pertanian",
+      "pemilik": "Mas Joko",
+      "unggulan": false,
+      "aktif": true,
+      "tahun_berdiri": 2018
+    }
+  ]
+}

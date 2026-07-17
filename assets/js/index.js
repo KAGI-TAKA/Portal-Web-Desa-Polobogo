@@ -1,0 +1,108 @@
+/**
+ * index.js — Landing Page: Stats & Highlights
+ * Portal Ekonomi Map — Desa Polobogo
+ */
+
+'use strict';
+
+(async function initHome() {
+  /* ── LOAD DATA ─────────────────────────────────────────── */
+  const data = await App.fetchData();
+
+  if (!data) {
+    document.getElementById('stat-total')?.textContent  && (document.getElementById('stat-total').textContent = 'Data tidak tersedia');
+    return;
+  }
+
+  const stats = await App.getStats();
+
+  /* ── UPDATE HERO META ───────────────────────────────────── */
+  const elTotal   = document.getElementById('stat-total');
+  const elTopcat  = document.getElementById('stat-topcat');
+  if (elTotal)  elTotal.textContent  = `${stats.total} UMKM Aktif`;
+  if (elTopcat) elTopcat.textContent = `Kopi & ${stats.topCategory}`;
+
+  /* ── ANIMATED COUNTERS ──────────────────────────────────── */
+  function animateCount(el, target, suffix = '', duration = 1200) {
+    if (!el) return;
+    const start = performance.now();
+    const step  = ts => {
+      const p = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - p, 3); // ease out cubic
+      el.innerHTML = `<span>${Math.round(ease * target)}${suffix}</span>`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Trigger counters when visible
+  const statSection = document.getElementById('stats');
+  if (statSection) {
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        animateCount(document.getElementById('count-total'),  stats.total, '+');
+        animateCount(document.getElementById('count-dusun'),  stats.dusun, '');
+        // Top category text
+        const el = document.getElementById('count-topcat');
+        if (el) el.innerHTML = `<span style="font-size:0.6em">${stats.topCategory}</span>`;
+        obs.disconnect();
+      }
+    }, { threshold: 0.3 });
+    obs.observe(statSection);
+  }
+
+  /* ── HIGHLIGHT CARDS ────────────────────────────────────── */
+  const track = document.getElementById('highlights-track');
+  if (!track) return;
+
+  // Pilih UMKM highlight (yang punya properti highlight:true, atau random 4 pertama)
+  const umkmList = data.umkm.filter(u => u.aktif);
+  const featured = umkmList.filter(u => u.unggulan).slice(0, 4);
+  const shown    = featured.length >= 3 ? featured : umkmList.slice(0, 4);
+
+  if (!shown.length) {
+    track.innerHTML = '<p style="color:var(--text-subtle);font-family:var(--font-ui);">Belum ada data UMKM.</p>';
+    return;
+  }
+
+  track.innerHTML = shown.map((u, i) => {
+    const cat     = App.getCatInfo(data, u.kategori);
+    const isOpen  = App.isOpenNow(u.jam_operasional);
+    const delay   = i * 120;
+    const imgUrl  = u.foto_utama || u.foto || '';
+
+    return `
+    <article class="umkm-card reveal reveal-delay-${i + 1}" role="listitem"
+      style="cursor:pointer;"
+      onclick="location.href='umkm/index.html?id=${u.id}'"
+      tabindex="0"
+      aria-label="UMKM ${u.nama}, kategori ${cat.label}, Dusun ${u.dusun}">
+      <div class="umkm-card__photo">
+        ${imgUrl ? `<img src="${imgUrl}" alt="Foto ${u.nama}" loading="lazy" onerror="this.parentElement.style.background='linear-gradient(135deg,var(--bg-parchment),var(--mist))'">` : ''}
+        <div class="umkm-card__cat-badge" style="background-color:${cat.warna || 'var(--sienna)'};">
+          ${cat.ikon || ''} ${cat.label}
+        </div>
+      </div>
+      <div class="umkm-card__body">
+        <div class="umkm-card__cat-label">${cat.label}</div>
+        <h3 class="umkm-card__name">${u.nama}</h3>
+        <p class="umkm-card__story">${u.cerita_singkat || u.deskripsi || 'Usaha lokal Desa Polobogo.'}</p>
+      </div>
+      <div class="umkm-card__footer">
+        <span class="umkm-card__loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Dusun ${u.dusun || '-'}
+        </span>
+        <span class="cta-label">
+          Lihat detail
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </span>
+      </div>
+    </article>`;
+  }).join('');
+
+  // Re-observe reveal for newly added cards
+  document.querySelectorAll('#highlights-track .reveal').forEach(el => {
+    el.classList.remove('is-visible'); // reset in case already visible
+  });
+})();

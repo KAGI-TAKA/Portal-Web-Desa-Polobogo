@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Ekonomi Map — Desa Polobogo, Getasan</title>
+  <meta name="description" content="Jelajahi peta sebaran UMKM Desa Polobogo, Kecamatan Getasan. Temukan kopi, kuliner, kerajinan, dan hasil pertanian lokal dari kaki Gunung Merbabu.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+<!-- ── INTRO SCREEN ─────────────────────────────────────── -->
+<div class="intro-screen" id="intro-screen" role="status" aria-live="polite">
+  <p class="intro__logo" id="intro-logo">
+    Portal <span>Ekonomi</span> Map
+  </p>
+  <p class="intro__tagline" id="intro-tagline">
+    Menyusuri jejak kopi dan hasil bumi dari kebun ke rumah
+  </p>
+  <div class="intro__loader">
+    <div class="intro__loader-bar" id="intro-loader-bar"></div>
+  </div>
+</div>
+
+<!-- ── READING PROGRESS ──────────────────────────────────── -->
+<div class="progress-vine" aria-hidden="true">
+  <div class="progress-vine__track">
+    <div class="progress-vine__fill"></div>
+  </div>
+</div>
+
+<!-- ── NAVIGATION ────────────────────────────────────────── -->
+<nav class="nav" id="main-nav" aria-label="Navigasi utama">
+  <div class="nav__inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav__logo" aria-label="Kembali ke beranda">
+      Portal Ekonomi Map<span class="nav__logo-dot">.</span>
+    </a>
+
+    <!-- Desktop links -->
+    <ul class="nav__links" role="list">
+      <li><a href="index.html"            class="nav__link" data-section="hero">Beranda</a></li>
+      <li><a href="peta.html"             class="nav__link">Peta UMKM</a></li>
+      <li><a href="direktori/index.html"  class="nav__link">Direktori</a></li>
+      <li><a href="tentang-data.html"     class="nav__link">Tentang Data</a></li>
+      <li><a href="portal.html"           class="nav__link">← Portal</a></li>
+    </ul>
+
+    <!-- Hamburger -->
+    <button class="nav__hamburger" id="nav-hamburger" aria-label="Buka menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span class="nav__ham-line"></span>
+      <span class="nav__ham-line"></span>
+      <span class="nav__ham-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav__drawer" id="nav-drawer" aria-hidden="true" role="dialog" aria-label="Menu navigasi">
+  <button class="nav__drawer-close" id="nav-drawer-close" aria-label="Tutup menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <a href="index.html"           class="nav__drawer-link">Beranda</a>
+  <div class="nav__drawer-divider"></div>
+  <a href="peta.html"            class="nav__drawer-link">Peta UMKM</a>
+  <a href="direktori/index.html" class="nav__drawer-link">Direktori</a>
+  <a href="tentang-data.html"    class="nav__drawer-link">Tentang Data</a>
+  <div class="nav__drawer-divider"></div>
+  <a href="portal.html"          class="nav__drawer-link" style="font-size:1.2rem;opacity:0.5;">← Portal</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <div class="hero__bg-parallax">
+      <img class="hero__bg-img"
+           src="assets/images/hero-bg.jpg"
+           alt="Kebun kopi Desa Polobogo dengan latar Gunung Merbabu"
+           loading="eager"
+           onerror="this.style.display='none'; this.parentElement.parentElement.style.background='linear-gradient(160deg,#3D2415 0%,#1C1108 100%)'">
+    </div>
+    <div class="hero__grain" aria-hidden="true"></div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+  </div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">Desa Polobogo · Kec. Getasan · 700 mdpl</p>
+    <h1 class="hero__title">Peta Harta<br>Karun Desa</h1>
+    <p class="hero__subtitle">Menyusuri jejak kopi dan hasil bumi dari kebun ke rumah — satu peta yang menunjukkan denyut ekonomi desa</p>
+    <div class="hero__meta" aria-label="Informasi singkat desa">
+      <span class="hero__meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span id="stat-dusun">9 Dusun</span>
+      </span>
+      <span class="hero__meta-sep" aria-hidden="true"></span>
+      <span class="hero__meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span id="stat-total">Memuat...</span>
+      </span>
+      <span class="hero__meta-sep" aria-hidden="true"></span>
+      <span class="hero__meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="stat-topcat">Polobogo</span>
+      </span>
+    </div>
+    <div class="hero__cta">
+      <a href="peta.html" class="btn btn-accent btn-lg" id="hero-cta-peta">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+        Jelajahi Peta
+      </a>
+      <a href="#highlights" class="btn btn-ghost btn-lg" id="hero-cta-umkm">
+        Lihat UMKM
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero__scroll" aria-hidden="true">
+    <span class="hero__scroll-label">Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────────────────── -->
+<section class="stats" id="stats" aria-label="Statistik UMKM Desa Polobogo">
+  <div class="container">
+    <div class="stats__inner">
+      <div class="stats__item reveal">
+        <div class="stats__num" id="count-total"><span>?</span></div>
+        <div class="stats__label">Total UMKM Aktif</div>
+      </div>
+      <div class="stats__item reveal reveal-delay-2">
+        <div class="stats__num" id="count-dusun"><span>9</span></div>
+        <div class="stats__label">Dusun Tercakup</div>
+      </div>
+      <div class="stats__item reveal reveal-delay-3">
+        <div class="stats__num" id="count-topcat"><span>—</span></div>
+        <div class="stats__label">Kategori Terbanyak</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA GANDA ──────────────────────────────────────────── -->
+<section class="cta-duo" id="jelajahi" aria-label="Cara menjelajahi UMKM Desa Polobogo">
+  <div class="container">
+    <div class="cta-duo__heading reveal">
+      <p class="eyebrow">Cara Menjelajahi</p>
+      <h2 class="cta-duo__title">Dua Pintu Masuk,<br>Satu Desa</h2>
+      <p class="cta-duo__sub">Pilih cara yang paling nyaman untuk mengenal UMKM Desa Polobogo</p>
+    </div>
+    <div class="cta-duo__cards">
+      <!-- Peta -->
+      <a href="peta.html" class="cta-card cta-card--map reveal reveal-delay-2" id="cta-peta" aria-label="Jelajahi peta persebaran UMKM">
+        <div class="cta-card__icon" aria-hidden="true">🗺️</div>
+        <div class="cta-card__label">Visual · Spasial</div>
+        <h3 class="cta-card__title">Jelajahi Peta<br>Persebaran UMKM</h3>
+        <p class="cta-card__desc">Lihat langsung di mana setiap usaha berada, filter berdasarkan kategori, dan temukan rute paling efisien untuk berkunjung.</p>
+        <div class="cta-card__btn">
+          Buka Peta
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+      <!-- Direktori -->
+      <a href="direktori/index.html" class="cta-card cta-card--list reveal reveal-delay-3" id="cta-list" aria-label="Lihat daftar lengkap semua UMKM">
+        <div class="cta-card__icon" aria-hidden="true">📋</div>
+        <div class="cta-card__label">Daftar · Terstruktur</div>
+        <h3 class="cta-card__title">Lihat Semua<br>UMKM di Sini</h3>
+        <p class="cta-card__desc">Tampilan tabel dan kartu yang bisa difilter, dicari, dan diurutkan — cocok kalau sudah tahu mau cari apa.</p>
+        <div class="cta-card__btn">
+          Buka Direktori
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── HIGHLIGHT UMKM ──────────────────────────────────────── -->
+<section class="highlights" id="highlights" aria-label="UMKM unggulan Desa Polobogo">
+  <div class="container">
+    <div class="highlights__header reveal">
+      <div>
+        <p class="eyebrow">UMKM Unggulan</p>
+        <h2 class="highlights__title">Yang Bikin Penasaran</h2>
+        <p class="highlights__subtitle">Cerita di balik usaha-usaha yang sudah lama berakar di desa ini</p>
+      </div>
+      <a href="direktori/index.html" class="highlights__link" aria-label="Lihat semua UMKM">
+        Semua UMKM
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="highlights__track" id="highlights-track" role="list" aria-label="Daftar UMKM unggulan">
+      <!-- Diisi oleh JS -->
+      <div class="highlights-loading" aria-live="polite">Memuat data UMKM...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT STRIP ─────────────────────────────────────────── -->
+<section class="about-strip section-dark" id="about" aria-label="Tentang Desa Polobogo">
+  <div class="container">
+    <div class="about-strip__inner">
+      <div class="about-strip__text reveal-left">
+        <p class="eyebrow">Mengenal Desa</p>
+        <h2 class="about-strip__heading">Polobogo — Desa di Kaki Merbabu</h2>
+        <p class="about-strip__body">Terletak di ketinggian 700 mdpl, Desa Polobogo diapit panorama Gunung Merbabu dan lereng Telomoyo. Di balik ketenangan itu, ada ratusan tangan yang sedang sibuk mengolah kopi, membuat keripik, dan menjaga tradisi usaha turun-temurun.</p>
+        <div class="about-strip__facts">
+          <div class="about-fact">
+            <div class="about-fact__num">486</div>
+            <div class="about-fact__label">Hektar Luas Wilayah</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact__num">~700</div>
+            <div class="about-fact__label">Meter di atas laut</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact__num">9</div>
+            <div class="about-fact__label">Dusun Administratif</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact__num">2000</div>
+            <div class="about-fact__label">mm Curah Hujan/Tahun</div>
+          </div>
+        </div>
+        <br>
+        <a href="desa/index.html" class="btn btn-ghost">Kenali Lebih Dalam →</a>
+      </div>
+      <div class="about-strip__visual reveal-scale">
+        <img src="assets/images/desa-overview.jpg" alt="Pemandangan Desa Polobogo dari ketinggian"
+             onerror="this.style.display='none'">
+        <div class="about-strip__visual-overlay"></div>
+        <div class="about-strip__visual-caption">Desa Polobogo · 700 mdpl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────────────────────────── -->
+<footer style="background:var(--ink); padding:var(--sp-12) 0; text-align:center;">
+  <div class="container">
+    <p style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;color:var(--text-on-dark);margin-bottom:var(--sp-3);">
+      Portal Ekonomi Map<span style="color:var(--sienna);">.</span>
+    </p>
+    <p style="font-family:var(--font-ui);font-size:var(--text-xs);color:rgba(240,230,207,0.30);letter-spacing:var(--tracking-wide);text-transform:uppercase;margin-bottom:var(--sp-6);">
+      Desa Polobogo · Kec. Getasan · Kab. Semarang
+    </p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:var(--sp-6);flex-wrap:wrap;margin-bottom:var(--sp-6);">
+      <a href="peta.html"            style="font-family:var(--font-ui);font-size:var(--text-sm);color:rgba(240,230,207,0.40);transition:color .2s;" onmouseover="this.style.color='rgba(240,230,207,0.85)'" onmouseout="this.style.color='rgba(240,230,207,0.40)'">Peta UMKM</a>
+      <a href="direktori/index.html" style="font-family:var(--font-ui);font-size:var(--text-sm);color:rgba(240,230,207,0.40);transition:color .2s;" onmouseover="this.style.color='rgba(240,230,207,0.85)'" onmouseout="this.style.color='rgba(240,230,207,0.40)'">Direktori</a>
+      <a href="desa/index.html"      style="font-family:var(--font-ui);font-size:var(--text-sm);color:rgba(240,230,207,0.40);transition:color .2s;" onmouseover="this.style.color='rgba(240,230,207,0.85)'" onmouseout="this.style.color='rgba(240,230,207,0.40)'">Profil Desa</a>
+      <a href="tentang-data.html"    style="font-family:var(--font-ui);font-size:var(--text-sm);color:rgba(240,230,207,0.40);transition:color .2s;" onmouseover="this.style.color='rgba(240,230,207,0.85)'" onmouseout="this.style.color='rgba(240,230,207,0.40)'">Tentang Data</a>
+      <a href="portal.html"          style="font-family:var(--font-ui);font-size:var(--text-sm);color:rgba(240,230,207,0.25);">← Kembali ke Portal</a>
+    </div>
+    <p style="font-family:var(--font-ui);font-size:10px;color:rgba(240,230,207,0.18);letter-spacing:var(--tracking-widest);text-transform:uppercase;">
+      © 2025 KKN Semester VII — Universitas
+    </p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- Bottom nav (mobile) -->
+<nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi bawah">
+  <a href="index.html" class="bottom-nav__btn is-active" data-section="hero" aria-label="Beranda">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <span class="bottom-nav__label">Beranda</span>
+  </a>
+  <a href="peta.html" class="bottom-nav__btn" aria-label="Peta UMKM">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+    <span class="bottom-nav__label">Peta</span>
+  </a>
+  <a href="direktori/index.html" class="bottom-nav__btn" aria-label="Direktori UMKM">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span class="bottom-nav__label">Direktori</span>
+  </a>
+  <a href="portal.html" class="bottom-nav__btn" aria-label="Portal">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    <span class="bottom-nav__label">Portal</span>
+  </a>
+</nav>
+
+<!-- Scripts -->
+<script src="assets/js/app.js"></script>
+<script src="assets/js/hero.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/index.js"></script>
+</body>
+</html>

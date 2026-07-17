@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail UMKM — Portal Ekonomi Map Desa Polobogo</title>
+  <meta name="description" content="Detail lengkap UMKM Desa Polobogo: cerita usaha, jam operasional, kontak, lokasi, dan galeri foto.">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="../assets/css/tokens.css">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/nav.css">
+  <link rel="stylesheet" href="../assets/css/detail.css">
+  <link rel="stylesheet" href="../assets/css/home.css">
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<!-- ── NAVIGATION ────────────────────────────────────────── -->
+<nav class="nav" id="main-nav" aria-label="Navigasi utama">
+  <div class="nav__inner">
+    <a href="../index.html" class="nav__logo" aria-label="Kembali ke beranda">
+      Portal Ekonomi Map<span class="nav__logo-dot">.</span>
+    </a>
+    <ul class="nav__links" role="list">
+      <li><a href="../index.html"           class="nav__link">Beranda</a></li>
+      <li><a href="../peta.html"            class="nav__link">Peta UMKM</a></li>
+      <li><a href="../direktori/index.html" class="nav__link">Direktori</a></li>
+      <li><a href="../tentang-data.html"    class="nav__link">Tentang Data</a></li>
+      <li><a href="../portal.html"          class="nav__link" style="opacity:0.5">← Portal</a></li>
+    </ul>
+    <button class="nav__hamburger" id="nav-hamburger" aria-label="Buka menu" aria-expanded="false">
+      <span class="nav__ham-line"></span>
+      <span class="nav__ham-line"></span>
+      <span class="nav__ham-line"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Drawer -->
+<div class="nav__drawer" id="nav-drawer" aria-hidden="true" role="dialog">
+  <button class="nav__drawer-close" id="nav-drawer-close" aria-label="Tutup menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  </button>
+  <a href="../index.html"           class="nav__drawer-link">Beranda</a>
+  <div class="nav__drawer-divider"></div>
+  <a href="../peta.html"            class="nav__drawer-link">Peta UMKM</a>
+  <a href="../direktori/index.html" class="nav__drawer-link">Direktori</a>
+  <a href="../tentang-data.html"    class="nav__drawer-link">Tentang Data</a>
+  <div class="nav__drawer-divider"></div>
+  <a href="../portal.html"          class="nav__drawer-link" style="font-size:1.2rem;opacity:0.5;">← Portal</a>
+</div>
+
+<!-- ── MAIN CONTENT (diisi JS) ───────────────────────────── -->
+<main id="detail-root">
+  <div class="detail-loading" aria-live="polite" aria-label="Memuat data UMKM">
+    <div class="detail-loading__spinner"></div>
+    <p class="detail-loading__text">Memuat data UMKM...</p>
+  </div>
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer style="background:var(--ink);padding:var(--sp-10) 0;text-align:center;">
+  <div class="container">
+    <p style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--text-on-dark);margin-bottom:var(--sp-3);">
+      Portal Ekonomi Map<span style="color:var(--sienna);">.</span>
+    </p>
+    <p style="font-family:var(--font-ui);font-size:10px;color:rgba(240,230,207,0.20);letter-spacing:var(--tracking-widest);text-transform:uppercase;">
+      © 2025 KKN Semester VII — Desa Polobogo
+    </p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-to-top" id="back-to-top" aria-label="Kembali ke atas">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/details.js"></script>
+</body>
+</html>
