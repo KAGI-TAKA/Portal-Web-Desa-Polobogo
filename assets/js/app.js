@@ -10,8 +10,12 @@ window.App = {
   /* ── CONFIG ─────────────────────────────────────────── */
   _dataUrl:   'data/umkm.json',
   _routeUrl:  'data/rute.json',
+  _landmarkUrl: 'data/landmark.json',
+  _lokasiUrl:   'data/lokasi-desa.json',
   _cache:     null,
   _routeCache: null,
+  _landmarkCache: null,
+  _lokasiCache:   null,
 
   /* ── DATA LOADING ───────────────────────────────────── */
 
@@ -21,7 +25,7 @@ window.App = {
       const path     = window.location.pathname;
       const isNested = path.includes('/umkm/') || path.includes('/desa/') || path.includes('/direktori/') || path.includes('/admin/');
       const prefix   = isNested ? '../' : '';
-      const res      = await fetch(prefix + this._dataUrl);
+      const res      = await fetch(prefix + this._dataUrl + '?t=' + Date.now());
       if (!res.ok) throw new Error('Gagal memuat data UMKM.');
       this._cache = await res.json();
       return this._cache;
@@ -37,13 +41,45 @@ window.App = {
       const path     = window.location.pathname;
       const isNested = path.includes('/umkm/') || path.includes('/desa/') || path.includes('/direktori/') || path.includes('/admin/');
       const prefix   = isNested ? '../' : '';
-      const res      = await fetch(prefix + this._routeUrl);
+      const res      = await fetch(prefix + this._routeUrl + '?t=' + Date.now());
       if (!res.ok) throw new Error('Gagal memuat data rute.');
       this._routeCache = await res.json();
       return this._routeCache;
     } catch (err) {
       console.error('[App] fetchRoutes:', err);
       return [];
+    }
+  },
+
+  async fetchLandmarks() {
+    if (this._landmarkCache) return this._landmarkCache;
+    try {
+      const path     = window.location.pathname;
+      const isNested = path.includes('/umkm/') || path.includes('/desa/') || path.includes('/direktori/') || path.includes('/admin/');
+      const prefix   = isNested ? '../' : '';
+      const res      = await fetch(prefix + this._landmarkUrl + '?t=' + Date.now());
+      if (!res.ok) throw new Error('Gagal memuat data landmark.');
+      this._landmarkCache = await res.json();
+      return this._landmarkCache;
+    } catch (err) {
+      console.error('[App] fetchLandmarks:', err);
+      return null;
+    }
+  },
+
+  async fetchLokasi() {
+    if (this._lokasiCache) return this._lokasiCache;
+    try {
+      const path     = window.location.pathname;
+      const isNested = path.includes('/umkm/') || path.includes('/desa/') || path.includes('/direktori/') || path.includes('/admin/');
+      const prefix   = isNested ? '../' : '';
+      const res      = await fetch(prefix + this._lokasiUrl + '?t=' + Date.now());
+      if (!res.ok) throw new Error('Gagal memuat data lokasi desa.');
+      this._lokasiCache = await res.json();
+      return this._lokasiCache;
+    } catch (err) {
+      console.error('[App] fetchLokasi:', err);
+      return null;
     }
   },
 

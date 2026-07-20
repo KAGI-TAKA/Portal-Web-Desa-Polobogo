@@ -22,7 +22,7 @@ body {
   background-color: var(--bg-parchment);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
@@ -103,11 +103,12 @@ section { position: relative; overflow: hidden; }
 
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-.reveal-delay-1 { transition-delay: 100ms; }
-.reveal-delay-2 { transition-delay: 200ms; }
-.reveal-delay-3 { transition-delay: 320ms; }
-.reveal-delay-4 { transition-delay: 460ms; }
-.reveal-delay-5 { transition-delay: 600ms; }
+/* Stagger delays — only applied when entering (on .reveal elements) */
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 180ms; }
+.reveal-delay-3 { transition-delay: 290ms; }
+.reveal-delay-4 { transition-delay: 420ms; }
+.reveal-delay-5 { transition-delay: 560ms; }
 
 /* Reveal dari kiri */
 .reveal-left {
@@ -239,6 +240,17 @@ section { position: relative; overflow: hidden; }
 .btn-ghost:hover {
   border-color: rgba(240,230,207,0.6);
   background-color: rgba(240,230,207,0.08);
+}
+
+/* btn-ghost variant on light backgrounds (e.g. detail sidebar) */
+.detail-actions .btn-ghost {
+  color: var(--text-secondary);
+  border-color: var(--mist);
+}
+.detail-actions .btn-ghost:hover {
+  border-color: var(--sienna);
+  color: var(--sienna);
+  background-color: rgba(180,90,56,0.06);
 }
 
 .btn-sm { padding: 0.45rem 1rem; font-size: var(--text-xs); }

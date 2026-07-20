@@ -101,8 +101,25 @@
     </article>`;
   }).join('');
 
-  // Re-observe reveal for newly added cards
-  document.querySelectorAll('#highlights-track .reveal').forEach(el => {
-    el.classList.remove('is-visible'); // reset in case already visible
+  // Re-observe reveal for newly injected cards
+  const cards = document.querySelectorAll('#highlights-track .reveal');
+  const cardObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        cardObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+
+  cards.forEach(el => {
+    // If already in viewport (e.g. section is above the fold), show immediately
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      // Stagger the immediate reveal with a small CSS delay so it still looks animated
+      el.classList.add('is-visible');
+    } else {
+      cardObs.observe(el);
+    }
   });
 })();

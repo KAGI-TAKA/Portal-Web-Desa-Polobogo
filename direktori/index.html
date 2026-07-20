@@ -6,6 +6,19 @@
   <title>Direktori UMKM — Portal Ekonomi Map Desa Polobogo</title>
   <meta name="description" content="Direktori lengkap seluruh UMKM Desa Polobogo. Cari, filter berdasarkan kategori dan dusun, serta ekspor data.">
 
+  <!-- Open Graph / Social Share -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Portal Ekonomi Map Desa Polobogo">
+  <meta property="og:title" content="Direktori UMKM — Desa Polobogo, Getasan">
+  <meta property="og:description" content="Daftar lengkap seluruh UMKM Desa Polobogo: kopi, kuliner, kerajinan, pertanian, dan jasa lokal dari lereng Gunung Merbabu.">
+  <meta property="og:image" content="../assets/images/og-cover.jpg">
+  <meta property="og:image:alt" content="Direktori UMKM Desa Polobogo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Direktori UMKM — Desa Polobogo">
+  <meta name="twitter:description" content="Semua UMKM Desa Polobogo dalam satu daftar. Filter kategori, dusun, dan status buka.">
+  <meta name="twitter:image" content="../assets/images/og-cover.jpg">
+
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/nav.css">
@@ -42,6 +55,45 @@
     position: sticky;
     top: 60px;
     z-index: var(--z-sticky);
+    transition: top var(--dur-slow) var(--ease-out);
+  }
+  .nav.is-hidden ~ .dir-toolbar {
+    top: 0;
+  }
+
+  /* Toggle Buka Sekarang */
+  .dir-now-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-2);
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--text-secondary);
+    user-select: none;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--mist);
+    border-radius: var(--r-full);
+    background-color: var(--bg-parchment);
+    transition: all var(--dur-fast) var(--ease-out);
+    white-space: nowrap;
+  }
+  .dir-now-toggle:hover {
+    border-color: var(--sienna);
+    color: var(--sienna);
+  }
+  .dir-now-toggle input[type="checkbox"] {
+    accent-color: var(--sienna);
+    width: 13px;
+    height: 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .dir-now-toggle.is-active {
+    border-color: #4A7C59;
+    background-color: rgba(74,124,89,0.08);
+    color: #4A7C59;
   }
   .dir-toolbar__inner {
     display: flex;
@@ -233,6 +285,11 @@
       <select id="dir-filter-dusun" class="dir-select" aria-label="Filter dusun">
         <option value="">Semua Dusun</option>
       </select>
+      <label class="dir-now-toggle" id="label-now-toggle">
+        <input type="checkbox" id="dir-filter-open" aria-label="Tampilkan hanya yang buka sekarang">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Buka Sekarang
+      </label>
       <div class="dir-view-toggle" role="group" aria-label="Tampilan">
         <button class="dir-view-btn is-active" id="btn-grid" aria-label="Tampilan grid" aria-pressed="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -280,7 +337,7 @@
 <footer style="background:var(--ink);padding:var(--sp-10) 0;text-align:center;">
   <div class="container">
     <p style="font-family:var(--font-display);font-size:var(--text-xl);font-weight:700;color:var(--text-on-dark);margin-bottom:var(--sp-3);">Portal Ekonomi Map<span style="color:var(--sienna);">.</span></p>
-    <p style="font-family:var(--font-ui);font-size:10px;color:rgba(240,230,207,0.20);letter-spacing:var(--tracking-widest);text-transform:uppercase;">© 2025 KKN Semester VII — Desa Polobogo</p>
+    <p style="font-family:var(--font-ui);font-size:10px;color:rgba(240,230,207,0.20);letter-spacing:var(--tracking-widest);text-transform:uppercase;">© KKN GIAT 16 UNNES 2026 — Desa Polobogo</p>
   </div>
 </footer>
 
@@ -318,6 +375,7 @@ let _allData = null, _filtered = [], _view = 'grid', _sortCol = null, _sortAsc =
   document.getElementById('dir-search').addEventListener('input', applyFilters);
   catSel.addEventListener('change', applyFilters);
   dusunSel.addEventListener('change', applyFilters);
+  document.getElementById('dir-filter-open')?.addEventListener('change', applyFilters);
 
   document.getElementById('btn-grid').addEventListener('click', () => setView('grid'));
   document.getElementById('btn-table').addEventListener('click', () => setView('table'));
@@ -337,6 +395,11 @@ function applyFilters() {
   const q     = document.getElementById('dir-search').value.trim().toLowerCase();
   const cat   = document.getElementById('dir-filter-cat').value;
   const dusun = document.getElementById('dir-filter-dusun').value;
+  const onlyOpen = document.getElementById('dir-filter-open')?.checked || false;
+
+  // Sync toggle active state for visual feedback
+  const labelNow = document.getElementById('label-now-toggle');
+  if (labelNow) labelNow.classList.toggle('is-active', onlyOpen);
 
   App.setParams({ q: q || null, kategori: cat ? [cat] : null, dusun: dusun || null });
 
@@ -344,6 +407,7 @@ function applyFilters() {
     if (!u.aktif) return false;
     if (cat   && u.kategori !== cat) return false;
     if (dusun && u.dusun    !== dusun) return false;
+    if (onlyOpen && !App.isOpenNow(u.jam_operasional)) return false;
     if (q && !`${u.nama} ${u.dusun} ${u.produk_unggulan} ${u.deskripsi}`.toLowerCase().includes(q)) return false;
     return true;
   });

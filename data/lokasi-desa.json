@@ -1,0 +1,16 @@
+{
+  "center": {
+    "lat": -7.348913,
+    "lng": 110.455826
+  },
+  "sumber": "Kantor Kepala Desa Polobogo, Kec. Getasan, Kab. Semarang - diverifikasi manual via Google Maps",
+  "maxBounds": {
+    "utara": -7.335,
+    "selatan": -7.365,
+    "timur": 110.470,
+    "barat": 110.440
+  },
+  "defaultZoom": 15,
+  "minZoom": 13,
+  "maxZoom": 18
+}
