@@ -161,6 +161,20 @@ function buildPage(u, cat, isOpen, data) {
         <!-- MAIN -->
         <main class="detail-main">
 
+          ${
+            u.status_musim || u.is_musiman
+              ? `
+          <!-- Seasonal Alert -->
+          <div style="background:rgba(200,132,26,0.12);border:1px solid rgba(200,132,26,0.3);border-radius:var(--r-lg);padding:var(--sp-4) var(--sp-6);margin-bottom:var(--sp-6);display:flex;align-items:flex-start;gap:var(--sp-3);font-family:var(--font-ui)" class="reveal">
+            <span style="font-size:1.4rem">🍂</span>
+            <div>
+              <strong style="color:var(--amber);font-size:var(--text-sm);display:block;margin-bottom:2px">Informasi Ketersediaan Musiman:</strong>
+              <span style="font-size:var(--text-xs);color:var(--text-secondary)">${u.status_musim || 'Buah durian segar bersifat musiman.'}</span>
+            </div>
+          </div>`
+              : ''
+          }
+
           <!-- Cerita / Deskripsi -->
           <div class="detail-section reveal">
             <h2 class="detail-section__heading">Cerita di Balik Usaha</h2>
@@ -176,6 +190,41 @@ function buildPage(u, cat, isOpen, data) {
                 .join("")}
             </div>
           </div>
+
+          ${
+            (u.view && u.view.length) ? `
+          <!-- Panorama View -->
+          <div class="detail-section reveal">
+            <h2 class="detail-section__heading">🏔️ Panorama yang Bisa Dinikmati</h2>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-3);">
+              ${u.view.map(v => `<span style="display:inline-flex;align-items:center;gap:6px;background:rgba(74,124,89,0.10);border:1px solid rgba(74,124,89,0.25);border-radius:var(--r-full);padding:var(--sp-2) var(--sp-4);font-family:var(--font-ui);font-size:var(--text-xs);font-weight:600;color:var(--forest);">🌄 ${v}</span>`).join('')}
+            </div>
+          </div>` : ''
+          }
+
+          ${
+            (u.fasilitas && u.fasilitas.length) || (u.aktivitas && u.aktivitas.length) ? `
+          <!-- Fasilitas & Aktivitas -->
+          <div class="detail-section reveal">
+            <h2 class="detail-section__heading">Fasilitas &amp; Aktivitas</h2>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-6);">
+              ${u.fasilitas && u.fasilitas.length ? `
+              <div>
+                <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--text-subtle);margin-bottom:var(--sp-3);">Fasilitas</p>
+                <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--sp-2);">
+                  ${u.fasilitas.map(f => `<li style="display:flex;align-items:center;gap:var(--sp-2);font-family:var(--font-ui);font-size:var(--text-sm);color:var(--text-secondary);"><span style="color:var(--forest);font-size:1rem;">✓</span>${f}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+              ${u.aktivitas && u.aktivitas.length ? `
+              <div>
+                <p style="font-family:var(--font-ui);font-size:11px;font-weight:700;letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--text-subtle);margin-bottom:var(--sp-3);">Aktivitas</p>
+                <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--sp-2);">
+                  ${u.aktivitas.map(a => `<li style="display:flex;align-items:center;gap:var(--sp-2);font-family:var(--font-ui);font-size:var(--text-sm);color:var(--text-secondary);"><span style="color:var(--sienna);font-size:1rem;">→</span>${a}</li>`).join('')}
+                </ul>
+              </div>` : ''}
+            </div>
+          </div>` : ''
+          }
 
           ${
             galeri.length

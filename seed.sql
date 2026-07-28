@@ -11,22 +11,22 @@ INSERT OR REPLACE INTO umkm (
   produk_unggulan, harga_kisaran, tahun_berdiri, unggulan, aktif
 ) VALUES
 (
-  'umkm-001', 'Kopi Breyon Merbabu', 'kopi', 'Breyon', 'Pak Warno',
+  'umkm-001', 'Susu Sapi Segar & Olahan Breyon', 'pertanian', 'Breyon', 'Pak Warno & Kelompok Ternak Breyon',
   -7.3482, 110.4512,
-  'Kopi robusta khas lereng Merbabu yang diproses dengan cara tradisional.',
-  'Kopi Breyon Merbabu dirintis oleh Pak Warno sejak tahun 2015. Biji kopi dipetik langsung dari kebun rakyat di Dusun Breyon yang berada di ketinggian sekitar 750 mdpl.',
-  '08:00', '21:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"]',
-  'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
-  '["https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"]',
+  'Susu murni segar dan keju murni olahan peternakan sapi perah Dusun Breyon lereng Merbabu.',
+  'Dusun Breyon di ketinggian 750 mdpl merupakan sentra peternakan sapi perah unggulan di Desa Polobogo. Peternakan rakyat ini memproduksi puluhan liter susu sapi segar murni setiap harinya.',
+  '06:00', '18:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"]',
+  'https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80',
+  '["https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"]',
   '6281234567890', '6281234567890',
-  'Kopi Robusta Breyon (Bubuk & Biji Sangrai)', 'Rp 15.000 - Rp 45.000',
+  'Susu Sapi Murni Segar, Pasteurisasi & Keju Olahan', 'Rp 8.000 - Rp 35.000',
   2015, 1, 1
 ),
 (
   'umkm-002', 'Sentra Durian Mbok Darmi', 'kuliner', 'Metes/Gompyong', 'Mbok Darmi',
   -7.3532, 110.4578,
-  'Durian lokal asli Polobogo berkulit tipis dengan daging buah kuning tebal nan legit.',
-  'Mbok Darmi telah menjual durian khas Polobogo selama lebih dari 20 tahun.',
+  'Durian lokal asli Polobogo berkulit tipis dengan daging buah kuning tebal nan legit. (Musiman).',
+  'Mbok Darmi telah menjual durian khas Polobogo selama lebih dari 20 tahun. Pohon durian miliknya tumbuh subur di Dusun Metes. Catatan: Buah durian segar bersifat musiman (Desember s/d Februari).',
   '09:00', '18:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"]',
   'https://images.unsplash.com/photo-1628859942484-93ad377651a4?auto=format&fit=crop&w=800&q=80',
   '["https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80"]',
@@ -37,11 +37,11 @@ INSERT OR REPLACE INTO umkm (
 (
   'umkm-003', 'Agrowisata Lemon & Tani Kuncen', 'pertanian', 'Polobogo', 'Kelompok Tani Makmur Kuncen',
   -7.3508, 110.4552,
-  'Kebun edukasi lemon California bebas pestisida kimia di lereng Merbabu.',
+  'Kebun edukasi lemon California bebas pestisida kimia di lereng Merbabu — destinasi agrowisata unggulan desa.',
   'Dikelola oleh Kelompok Tani Makmur Kuncen, agrowisata seluas 20 hektar ini memadukan konsep wisata alam dan pertanian modern.',
   '08:00', '16:00', '["Sabtu","Minggu"]',
   'https://images.unsplash.com/photo-1610832958506-ee563361f158?auto=format&fit=crop&w=800&q=80',
-  '["https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80"]',
+  '["https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80","https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&w=600&q=80"]',
   '6285511223344', '6285511223344',
   'Lemon California Organik (Petik Sendiri) & Bibit Lemon', 'Rp 10.000 - Rp 30.000',
   2019, 1, 1
@@ -81,4 +81,16 @@ INSERT OR REPLACE INTO umkm (
   '6289988776655', '6289988776655',
   'Jasa Las Kanopi & Reparasi Alat Pertanian', 'Rp 50.000 - Rp 2.500.000',
   2018, 0, 1
+),
+(
+  'umkm-007', 'Kopi Djimpit', 'kopi', 'Kebonpete', 'Pak Djimpit',
+  -7.3520, 110.4530,
+  'Kopi bubuk Robusta murni khas Dusun Kebonpete hasil petik merah petani lokal.',
+  'Kopi Djimpit diproduksi oleh kelompok tani Dusun Kebonpete di lereng Gunung Merbabu. (Catatan: Koordinat lokasi memerlukan verifikasi lapangan).',
+  '08:00', '17:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"]',
+  'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+  '["https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80"]',
+  '6281299887766', '6281299887766',
+  'Kopi Bubuk Robusta Kebonpete', 'Rp 15.000 - Rp 40.000',
+  2018, 1, 1
 );

@@ -12,23 +12,31 @@
     background-color var(--dur-normal) var(--ease-out),
     box-shadow       var(--dur-normal) var(--ease-out),
     transform        var(--dur-slow)   var(--ease-out);
+  /* Subtle dark gradient at top so white text is always legible over any bg */
   background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
 }
 
 .nav.is-scrolled {
-  background-color: rgba(240, 230, 207, 0.90);
-  backdrop-filter: blur(18px) saturate(1.5);
-  -webkit-backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 1px 0 rgba(35,24,16,0.07);
+  background-color: rgba(245, 237, 218, 0.96);
+  background-image: none;
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  box-shadow: 0 1px 0 rgba(35,24,16,0.09), 0 4px 24px rgba(35,24,16,0.06);
 }
 
 .nav.is-hidden { transform: translateY(-100%); }
 
 .nav.is-dark {
-  background-color: rgba(28, 17, 8, 0.88);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 1px 0 rgba(240,230,207,0.06);
+  background-color: rgba(22, 13, 5, 0.92);
+  background-image: none;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(240,230,207,0.08);
 }
 
 /* ── NAV INNER ──────────────────────────────────────────── */
@@ -59,7 +67,7 @@
 .nav__logo:hover { opacity: 0.75; }
 .nav__logo-dot   { color: var(--sienna); }
 
-.nav.is-scrolled .nav__logo { color: var(--text-primary); }
+.nav.is-scrolled .nav__logo { color: var(--ink); }
 .nav.is-dark     .nav__logo { color: var(--text-on-dark); }
 
 /* ── NAV LINKS (desktop) ─────────────────────────────────── */
@@ -74,9 +82,10 @@
 .nav__link {
   font-family: var(--font-ui);
   font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: var(--tracking-wide);
-  color: rgba(240, 230, 207, 0.75);
+  color: rgba(255, 255, 255, 0.90);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.5);
   position: relative;
   padding-bottom: 2px;
   transition: color var(--dur-normal) var(--ease-out);
@@ -88,23 +97,28 @@
   content: '';
   position: absolute;
   bottom: 0; left: 50%; right: 50%;
-  height: 1px;
+  height: 1.5px;
   background-color: var(--amber-light);
   transition: left var(--dur-normal) var(--ease-out), right var(--dur-normal) var(--ease-out);
 }
-.nav__link:hover        { color: var(--bg-parchment); }
+.nav__link:hover        { color: #fff; }
 .nav__link:hover::after { left: 0; right: 0; }
 
-.nav.is-scrolled .nav__link        { color: var(--text-secondary); }
-.nav.is-scrolled .nav__link:hover  { color: var(--text-primary); }
+.nav.is-scrolled .nav__link        { color: var(--text-secondary); text-shadow: none; }
+.nav.is-scrolled .nav__link:hover  { color: var(--ink); }
 .nav.is-scrolled .nav__link::after { background-color: var(--sienna); }
 
-.nav__link.is-active        { color: var(--amber-light); }
-.nav__link.is-active::after { left: 0; right: 0; background-color: var(--amber-light); }
-.nav.is-scrolled .nav__link.is-active        { color: var(--sienna); }
-.nav.is-scrolled .nav__link.is-active::after { background-color: var(--sienna); }
+.nav.is-dark .nav__link        { color: rgba(240,230,207,0.80); text-shadow: none; }
+.nav.is-dark .nav__link:hover  { color: var(--text-on-dark); }
+.nav.is-dark .nav__link::after { background-color: var(--amber-light); }
 
-/* ── HAMBURGER ──────────────────────────────────────────── */
+.nav__link.is-active        { color: #fff; }
+.nav__link.is-active::after { left: 0; right: 0; background-color: var(--amber-light); }
+.nav.is-scrolled .nav__link.is-active        { color: var(--sienna); text-shadow: none; }
+.nav.is-scrolled .nav__link.is-active::after { background-color: var(--sienna); }
+.nav.is-dark .nav__link.is-active            { color: var(--amber-light); }
+
+/* ── HAMBURGER ────────────────────────────────────────── */
 .nav__hamburger {
   display: flex;
   flex-direction: column;
@@ -116,14 +130,20 @@
 
 .nav__ham-line {
   width: 22px; height: 1.5px;
-  background-color: rgba(240,230,207,0.80);
+  /* Default: white with text-shadow guard for visibility over any background */
+  background-color: rgba(255, 255, 255, 0.95);
   border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.5);
   transition:
     transform var(--dur-normal) var(--ease-out),
     opacity   var(--dur-normal) var(--ease-out),
-    background-color var(--dur-normal) var(--ease-out);
+    background-color var(--dur-normal) var(--ease-out),
+    box-shadow var(--dur-normal) var(--ease-out);
 }
-.nav.is-scrolled .nav__ham-line { background-color: var(--ink); }
+/* When nav is solid (light bg): use dark lines */
+.nav.is-scrolled .nav__ham-line { background-color: var(--ink); box-shadow: none; }
+/* When nav is over dark section: white lines no shadow needed */
+.nav.is-dark .nav__ham-line     { background-color: rgba(240,230,207,0.90); box-shadow: none; }
 
 .nav__hamburger.is-open .nav__ham-line:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
 .nav__hamburger.is-open .nav__ham-line:nth-child(2) { opacity: 0; transform: scaleX(0); }

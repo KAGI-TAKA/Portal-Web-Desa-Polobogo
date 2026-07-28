@@ -227,6 +227,21 @@
     color: var(--text-subtle);
     font-family: var(--font-ui);
   }
+  /* Advanced filter drawer */
+  .dir-adv-drawer {
+    display: none;
+    width: 100%;
+    margin-top: var(--sp-3);
+    padding-top: var(--sp-3);
+    border-top: 1px dashed var(--mist);
+    gap: var(--sp-3);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .dir-adv-drawer.is-open { display: flex; }
+  .btn-adv-toggle.is-active { background-color: rgba(140,74,47,0.1); border-color: var(--sienna); color: var(--sienna); }
+  .adv-arrow { transition: transform 0.2s ease; }
+  .btn-adv-toggle.is-active .adv-arrow { transform: rotate(180deg); }
   </style>
 </head>
 <body>
@@ -241,6 +256,7 @@
       <li><a href="../index.html"           class="nav__link">Beranda</a></li>
       <li><a href="../peta.html"            class="nav__link">Peta UMKM</a></li>
       <li><a href="index.html"             class="nav__link is-active">Direktori</a></li>
+      <li><a href="../desa/index.html"      class="nav__link">Profil Desa</a></li>
       <li><a href="../tentang-data.html"    class="nav__link">Tentang Data</a></li>
       <li><a href="../portal.html"          class="nav__link" style="opacity:0.5">← Portal</a></li>
     </ul>
@@ -257,6 +273,7 @@
   <div class="nav__drawer-divider"></div>
   <a href="../peta.html"            class="nav__drawer-link">Peta UMKM</a>
   <a href="index.html"             class="nav__drawer-link">Direktori</a>
+  <a href="../desa/index.html"      class="nav__drawer-link">Profil Desa</a>
   <a href="../tentang-data.html"    class="nav__drawer-link">Tentang Data</a>
   <div class="nav__drawer-divider"></div>
   <a href="../portal.html"          class="nav__drawer-link" style="font-size:1.2rem;opacity:0.5;">← Portal</a>
@@ -282,14 +299,6 @@
       <select id="dir-filter-cat" class="dir-select" aria-label="Filter kategori">
         <option value="">Semua Kategori</option>
       </select>
-      <select id="dir-filter-dusun" class="dir-select" aria-label="Filter dusun">
-        <option value="">Semua Dusun</option>
-      </select>
-      <label class="dir-now-toggle" id="label-now-toggle">
-        <input type="checkbox" id="dir-filter-open" aria-label="Tampilkan hanya yang buka sekarang">
-        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        Buka Sekarang
-      </label>
       <div class="dir-view-toggle" role="group" aria-label="Tampilan">
         <button class="dir-view-btn is-active" id="btn-grid" aria-label="Tampilan grid" aria-pressed="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
@@ -298,12 +307,28 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         </button>
       </div>
+      <button class="btn btn-outline btn-sm btn-adv-toggle" id="btn-toggle-advanced" aria-expanded="false" onclick="toggleAdvancedFilters()">
+        ⚙️ Filter Lanjutan
+        <svg class="adv-arrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
       <span class="dir-count" id="dir-count" aria-live="polite">Memuat...</span>
-      <div class="dir-export">
-        <button class="btn btn-outline btn-sm" id="btn-export-csv" title="Export ke CSV">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          CSV
-        </button>
+
+      <!-- Advanced Drawer -->
+      <div class="dir-adv-drawer" id="adv-drawer">
+        <select id="dir-filter-dusun" class="dir-select" aria-label="Filter dusun">
+          <option value="">Semua Dusun</option>
+        </select>
+        <label class="dir-now-toggle" id="label-now-toggle">
+          <input type="checkbox" id="dir-filter-open" aria-label="Tampilkan hanya yang buka sekarang">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Buka Sekarang
+        </label>
+        <div class="dir-export">
+          <button class="btn btn-outline btn-sm" id="btn-export-csv" title="Export ke CSV">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export CSV
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -424,6 +449,15 @@ function applyFilters() {
   render();
 }
 
+function toggleAdvancedFilters() {
+  const drawer = document.getElementById('adv-drawer');
+  const btn = document.getElementById('btn-toggle-advanced');
+  if (!drawer || !btn) return;
+  const isOpen = drawer.classList.toggle('is-open');
+  btn.classList.toggle('is-active', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
 function render() {
   if (_view === 'grid') renderGrid();
   else renderTable();
@@ -435,6 +469,9 @@ function renderGrid() {
   grid.innerHTML = _filtered.map(u => {
     const cat  = App.getCatInfo(_allData, u.kategori);
     const open = App.isOpenNow(u.jam_operasional);
+    const musimBadge = u.is_musiman || u.status_musim
+      ? `<div class="badge-musim" style="margin-top:2px" title="${u.status_musim || 'Produk Musiman'}">🍂 Sedang Tidak Musim</div>`
+      : '';
     return `
     <article class="umkm-card" role="listitem" onclick="location.href='../umkm/index.html?id=${u.id}'" style="cursor:pointer;" tabindex="0" onkeydown="if(event.key==='Enter')location.href='../umkm/index.html?id=${u.id}'" aria-label="${u.nama}">
       <div class="umkm-card__photo">
@@ -442,9 +479,12 @@ function renderGrid() {
         <div class="umkm-card__cat-badge" style="background-color:${cat.warna};">${cat.ikon} ${cat.label}</div>
       </div>
       <div class="umkm-card__body">
-        <div class="umkm-card__cat-label">${cat.label}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <div class="umkm-card__cat-label">${cat.label}</div>
+          ${musimBadge}
+        </div>
         <h3 class="umkm-card__name">${u.nama}</h3>
-        <p class="umkm-card__story">${u.cerita_singkat || u.deskripsi || ''}</p>
+        <p class="umkm-card__story">${u.tagline || u.cerita_singkat || u.deskripsi || ''}</p>
       </div>
       <div class="umkm-card__footer">
         <span class="umkm-card__loc">

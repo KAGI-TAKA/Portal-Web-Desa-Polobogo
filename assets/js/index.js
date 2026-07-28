@@ -19,8 +19,8 @@
   /* ── UPDATE HERO META ───────────────────────────────────── */
   const elTotal   = document.getElementById('stat-total');
   const elTopcat  = document.getElementById('stat-topcat');
-  if (elTotal)  elTotal.textContent  = `${stats.total} UMKM Aktif`;
-  if (elTopcat) elTopcat.textContent = `Kopi & ${stats.topCategory}`;
+  if (elTotal)  elTotal.textContent  = `${stats.total} UMKM Terdaftar`;
+  if (elTopcat) elTopcat.textContent = `Sentra Durian & Tani`;
 
   /* ── ANIMATED COUNTERS ──────────────────────────────────── */
   function animateCount(el, target, suffix = '', duration = 1200) {
@@ -41,10 +41,10 @@
     const obs = new IntersectionObserver(entries => {
       if (entries[0].isIntersecting) {
         animateCount(document.getElementById('count-total'),  stats.total, '+');
-        animateCount(document.getElementById('count-dusun'),  stats.dusun, '');
+        animateCount(document.getElementById('count-dusun'),  9, '');
         // Top category text
         const el = document.getElementById('count-topcat');
-        if (el) el.innerHTML = `<span style="font-size:0.6em">${stats.topCategory}</span>`;
+        if (el) el.innerHTML = `<span>Durian &amp;<br>Hasil Tani</span>`;
         obs.disconnect();
       }
     }, { threshold: 0.3 });
@@ -55,10 +55,10 @@
   const track = document.getElementById('highlights-track');
   if (!track) return;
 
-  // Pilih UMKM highlight (yang punya properti highlight:true, atau random 4 pertama)
+  // Pilih UMKM highlight (yang punya properti unggulan:true)
   const umkmList = data.umkm.filter(u => u.aktif);
-  const featured = umkmList.filter(u => u.unggulan).slice(0, 4);
-  const shown    = featured.length >= 3 ? featured : umkmList.slice(0, 4);
+  const featured = umkmList.filter(u => u.unggulan);
+  const shown    = featured.length >= 3 ? featured : umkmList.slice(0, 6);
 
   if (!shown.length) {
     track.innerHTML = '<p style="color:var(--text-subtle);font-family:var(--font-ui);">Belum ada data UMKM.</p>';
@@ -71,8 +71,12 @@
     const delay   = i * 120;
     const imgUrl  = u.foto_utama || u.foto || '';
 
+    const musimBadge = u.is_musiman || u.status_musim
+      ? `<div class="badge-musim" title="${u.status_musim || 'Produk Musiman'}">🍂 Sedang Tidak Musim</div>`
+      : '';
+
     return `
-    <article class="umkm-card reveal reveal-delay-${i + 1}" role="listitem"
+    <article class="umkm-card reveal reveal-delay-${(i % 4) + 1}" role="listitem"
       style="cursor:pointer;"
       onclick="location.href='umkm/index.html?id=${u.id}'"
       tabindex="0"
@@ -84,9 +88,12 @@
         </div>
       </div>
       <div class="umkm-card__body">
-        <div class="umkm-card__cat-label">${cat.label}</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap">
+          <div class="umkm-card__cat-label">${cat.label}</div>
+          ${musimBadge}
+        </div>
         <h3 class="umkm-card__name">${u.nama}</h3>
-        <p class="umkm-card__story">${u.cerita_singkat || u.deskripsi || 'Usaha lokal Desa Polobogo.'}</p>
+        <p class="umkm-card__story">${u.tagline || u.cerita_singkat || u.deskripsi || 'Usaha lokal Desa Polobogo.'}</p>
       </div>
       <div class="umkm-card__footer">
         <span class="umkm-card__loc">

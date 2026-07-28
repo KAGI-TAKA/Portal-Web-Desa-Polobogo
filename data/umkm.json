@@ -14,7 +14,7 @@
     { "id": "kopi", "label": "Kopi & Minuman", "warna": "#6B3F2A", "ikon": "☕" },
     { "id": "kuliner", "label": "Kuliner", "warna": "#C0521F", "ikon": "🍽️" },
     { "id": "kerajinan", "label": "Kerajinan", "warna": "#7B5EA7", "ikon": "🧶" },
-    { "id": "pertanian", "label": "Pertanian & Perkebunan", "warna": "#4A7C59", "ikon": "🌾" },
+    { "id": "pertanian", "label": "Pertanian & Peternakan", "warna": "#4A7C59", "ikon": "🌾" },
     { "id": "jasa", "label": "Jasa & Lainnya", "warna": "#5B6E8C", "ikon": "🔧" }
   ],
   "dusun": [
@@ -24,29 +24,29 @@
   "umkm": [
     {
       "id": "umkm-001",
-      "nama": "Kopi Breyon Merbabu",
-      "kategori": "kopi",
+      "nama": "Susu Sapi Segar & Olahan Breyon",
+      "kategori": "pertanian",
       "dusun": "Breyon",
       "koordinat": [-7.3482, 110.4512],
-      "foto_utama": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      "foto_utama": "https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=800&q=80",
       "galeri": [
-        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80",
-        "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80"
+        "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=600&q=80",
+        "https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=600&q=80"
       ],
-      "tagline": "Kopi robusta khas lereng Merbabu yang diproses dengan cara tradisional.",
-      "cerita": "Kopi Breyon Merbabu dirintis oleh Pak Warno sejak tahun 2015. Biji kopi dipetik langsung dari kebun rakyat di Dusun Breyon yang berada di ketinggian sekitar 750 mdpl. Dengan pengolahan pasca-panen secara manual (wet hulled & natural process), kopi ini menghasilkan cita rasa khas yang nutty, bold, dan memiliki keasaman yang rendah. Usaha ini memberdayakan para pemuda dusun untuk proses roasting dan pengemasan.",
+      "tagline": "Susu murni segar dan keju murni olahan peternakan sapi perah Dusun Breyon lereng Merbabu.",
+      "cerita": "Dusun Breyon di ketinggian 750 mdpl merupakan sentra peternakan sapi perah unggulan di Desa Polobogo. Peternakan rakyat yang dikelola Pak Warno bersama warga ini memproduksi puluhan liter susu sapi segar murni setiap harinya. Selain susu murni hangat, Dusun Breyon juga memproduksi keju olahan lokal dan minuman susu pasteurisasi aneka rasa tanpa bahan pengawet.",
       "jam_operasional": {
-        "buka": "08:00",
-        "tutup": "21:00",
+        "buka": "06:00",
+        "tutup": "18:00",
         "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
       },
       "kontak": {
         "whatsapp": "6281234567890",
         "telp": "6281234567890"
       },
-      "harga_kisaran": "Rp 15.000 - Rp 45.000",
-      "produk_unggulan": "Kopi Robusta Breyon (Bubuk & Biji Sangrai)",
-      "pemilik": "Pak Warno",
+      "harga_kisaran": "Rp 8.000 - Rp 35.000",
+      "produk_unggulan": "Susu Sapi Murni Segar, Pasteurisasi & Keju Olahan",
+      "pemilik": "Pak Warno & Kelompok Ternak Breyon",
       "unggulan": true,
       "aktif": true,
       "tahun_berdiri": 2015
@@ -61,8 +61,10 @@
       "galeri": [
         "https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?auto=format&fit=crop&w=600&q=80"
       ],
-      "tagline": "Durian lokal asli Polobogo berkulit tipis dengan daging buah kuning tebal nan legit.",
-      "cerita": "Mbok Darmi telah menjual durian khas Polobogo selama lebih dari 20 tahun. Pohon durian miliknya tumbuh subur di Dusun Metes, menghasilkan buah berukuran sedang namun memiliki aroma yang sangat pekat serta rasa manis-pahit yang pas di lidah. Selain buah durian segar musiman, Mbok Darmi juga menyediakan olahan Ketan Durian Siram Santan yang selalu habis diburu pembeli dari luar kota Salatiga setiap akhir pekan.",
+      "tagline": "Durian lokal Polobogo paling terkenal se-Kabupaten Semarang — kulit tipis, daging kuning tebal nan legit. (Musiman).",
+      "status_musim": "Sedang tidak musim (Musim Panen Utama: Des - Feb)",
+      "is_musiman": true,
+      "cerita": "Mbok Darmi telah menjual durian khas Polobogo selama lebih dari 20 tahun. Pohon durian miliknya tumbuh subur di Dusun Metes — dan durian Polobogo sudah dikenal hingga lintas kabupaten. Pedagang dari luar daerah kerap datang langsung ke desa untuk menyetok durian khas Polobogo karena reputasi rasanya yang unik: kulit tipis, biji kecil, dan daging buah yang kuning tebal. Musim panen raya berlangsung dari bulan Desember hingga Februari. Di luar musim panen, tempat ini tetap menyediakan ketan siram durian frozen dan olahan durian rumahan.\n\nCatatan untuk pengunjung: Selama di luar musim (saat ini sedang tidak musim), stok durian segar sangat terbatas atau kosong. Silakan konfirmasi ke pemilik sebelum berkunjung.",
       "jam_operasional": {
         "buka": "09:00",
         "tutup": "18:00",
@@ -85,12 +87,17 @@
       "kategori": "pertanian",
       "dusun": "Polobogo",
       "koordinat": [-7.3508, 110.4552],
-      "foto_utama": "https://images.unsplash.com/photo-1610832958506-ee563361f158?auto=format&fit=crop&w=800&q=80",
+      "foto_utama": "assets/images/kuncen-main.jpg",
       "galeri": [
-        "https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=600&q=80"
+        "assets/images/kuncen-thumb1.jpg",
+        "assets/images/kuncen-thumb2.jpg",
+        "assets/images/desa-overview.jpg"
       ],
-      "tagline": "Kebun edukasi lemon California bebas pestisida kimia di lereng Merbabu.",
-      "cerita": "Dikelola oleh Kelompok Tani Makmur Kuncen, agrowisata seluas 20 hektar ini memadukan konsep wisata alam dan pertanian modern. Selain memanen buah lemon segar sendiri, pengunjung juga diajarkan metode pembuatan pupuk organik cair dan teknik okulasi tanaman buah. Di sini juga dikembangkan beberapa lemon California unggulan yang memasok supermarket di Jawa Tengah.",
+      "tagline": "Agrowisata unggulan Desa Polobogo: kebun lemon California 20 Ha, view Rawa Pening & Gunung Ungaran, fasilitas lengkap.",
+      "cerita": "Berdiri sejak 2019 dan dikelola oleh Kelompok Tani Makmur Kuncen, Agrowisata Kuncen adalah destinasi wisata alam dan edukasi pertanian di Dusun Polobogo. Berlahan seluas 20 hektar di ketinggian 700 mdpl, agrowisata ini menawarkan pengalaman yang sulit ditemukan di tempat lain.\n\nDari area kebun, pengunjung dapat menikmati panorama luar biasa: hamparan Rawa Pening yang berkilau, siluet Kota Salatiga di kejauhan, dan megahnya Gunung Ungaran di cakrawala barat. Kebun lemon California organik bebas pestisida kimia membentang seluas mata memandang, siap untuk kegiatan petik buah langsung dari pohon.\n\nFasilitas yang tersedia: gazebo istirahat, restoran dengan menu olahan lemon segar, embung (kolam alami), area outbound & team building, serta area camping dan campervan overnight. Tersedia juga sesi edukasi pembuatan pupuk organik cair dan pembibitan tanaman untuk rombongan sekolah atau komunitas.",
+      "fasilitas": ["Gazebo", "Restoran", "Embung", "Area Outbound", "Area Camping & Campervan", "Toilet", "Area Parkir"],
+      "aktivitas": ["Petik Lemon Organik", "Edukasi Pembuatan Pupuk Organik", "Outbound & Team Building", "Camping Overnight", "Foto Panorama Rawa Pening"],
+      "view": ["Rawa Pening", "Kota Salatiga", "Gunung Ungaran", "Lereng Merbabu"],
       "jam_operasional": {
         "buka": "08:00",
         "tutup": "16:00",
@@ -101,7 +108,7 @@
         "telp": "6285511223344"
       },
       "harga_kisaran": "Rp 10.000 - Rp 30.000",
-      "produk_unggulan": "Lemon California Organik (Petik Sendiri) & Bibit Lemon",
+      "produk_unggulan": "Lemon California Organik (Petik Sendiri), Jus Lemon Segar & Bibit Tanaman",
       "pemilik": "Kelompok Tani Makmur Kuncen",
       "unggulan": true,
       "aktif": true,
@@ -182,6 +189,34 @@
       "produk_unggulan": "Jasa Las Kanopi & Reparasi Alat Pertanian",
       "pemilik": "Mas Joko",
       "unggulan": false,
+      "aktif": true,
+      "tahun_berdiri": 2018
+    },
+    {
+      "id": "umkm-007",
+      "nama": "Kopi Djimpit",
+      "kategori": "kopi",
+      "dusun": "Kebonpete",
+      "koordinat": [-7.3520, 110.4530],
+      "foto_utama": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      "galeri": [
+        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80"
+      ],
+      "tagline": "Kopi bubuk Robusta murni khas Dusun Kebonpete hasil petik merah petani lokal.",
+      "cerita": "Kopi Djimpit diproduksi oleh kelompok tani Dusun Kebonpete di lereng Gunung Merbabu. Menggunakan biji kopi Robusta pilihan hasil petik merah dari kebun warga, biji kopi diolah dengan metode sangrai tradisional untuk menghasilkan aroma harum nan mantap. (Catatan: Koordinat lokasi masih memerlukan verifikasi lapangan).",
+      "jam_operasional": {
+        "buka": "08:00",
+        "tutup": "17:00",
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+      },
+      "kontak": {
+        "whatsapp": "6281299887766",
+        "telp": "6281299887766"
+      },
+      "harga_kisaran": "Rp 15.000 - Rp 40.000",
+      "produk_unggulan": "Kopi Bubuk Robusta Kebonpete",
+      "pemilik": "Pak Djimpit / Kelompok Tani Kebonpete",
+      "unggulan": true,
       "aktif": true,
       "tahun_berdiri": 2018
     }

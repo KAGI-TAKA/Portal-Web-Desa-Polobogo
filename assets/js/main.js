@@ -20,31 +20,40 @@
   let lastY = 0;
   let menuOpen = false;
 
+  // Pages without a dark hero always need the solid nav from the start
+  const heroEl = document.getElementById("hero") || document.querySelector(".hero");
+  const hasHero = !!heroEl;
+
   const solidAfter = () => {
-    const hero =
-      document.getElementById("hero") || document.querySelector(".hero");
-    return hero ? hero.offsetHeight * 0.65 : window.innerHeight * 0.65;
+    return hasHero ? heroEl.offsetHeight * 0.65 : 0;
   };
 
   const DARK_SELECTORS = ".section-dark, .section-deep";
 
   function updateNav() {
+    // peta-body always solid
     if (document.body.classList.contains("peta-body")) {
       nav.classList.add("is-scrolled");
+      nav.classList.remove("is-dark");
       return;
     }
+
     const y = window.scrollY;
+    const threshold = solidAfter();
 
-    // Transparan vs solid
-    nav.classList.toggle("is-scrolled", y > solidAfter());
-    if (y <= solidAfter()) nav.classList.remove("is-dark");
+    // Pages without hero: always solid (is-scrolled) from the start
+    const shouldBeSolid = !hasHero || y > threshold;
+    nav.classList.toggle("is-scrolled", shouldBeSolid);
 
-    // Auto-hide on fast scroll down
+    // Remove dark when above threshold
+    if (!shouldBeSolid) nav.classList.remove("is-dark");
+
+    // Auto-hide on fast scroll down (only after a bit of scroll)
     if (y > lastY + 8 && y > 200) nav.classList.add("is-hidden");
     else if (y < lastY - 4) nav.classList.remove("is-hidden");
 
-    // Dark mode saat melewati section gelap
-    if (nav.classList.contains("is-scrolled")) {
+    // Dark mode when nav is over a dark section
+    if (shouldBeSolid) {
       let overDark = false;
       document.querySelectorAll(DARK_SELECTORS).forEach((sec) => {
         const r = sec.getBoundingClientRect();
@@ -53,7 +62,7 @@
       nav.classList.toggle("is-dark", overDark);
     }
 
-    // Bottom nav + back-to-top
+    // Bottom nav + back-to-top — show after 50vh scroll
     const show = y > window.innerHeight * 0.5;
     if (bottomNav) bottomNav.classList.toggle("is-visible", show);
     if (backTopBtn) backTopBtn.classList.toggle("is-visible", show);
@@ -62,6 +71,7 @@
   }
 
   window.addEventListener("scroll", updateNav, { passive: true });
+  // Run immediately so non-hero pages get solid nav right away
   updateNav();
 
   // Hamburger
