@@ -194,31 +194,34 @@
     },
     {
       "id": "umkm-007",
-      "nama": "Kopi Djimpit",
+      "nama": "Kopi Djimpit Kebonpete",
       "kategori": "kopi",
       "dusun": "Kebonpete",
       "koordinat": [-7.3520, 110.4530],
-      "foto_utama": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80",
+      "foto_utama": "assets/images/kopi-djimpit-main.jpg",
       "galeri": [
-        "https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80"
+        "assets/images/kopi-djimpit-thumb1.jpg",
+        "assets/images/kopi-djimpit-thumb2.jpg",
+        "assets/images/kopi-djimpit-logo.jpg"
       ],
-      "tagline": "Kopi bubuk Robusta murni khas Dusun Kebonpete hasil petik merah petani lokal.",
-      "cerita": "Kopi Djimpit diproduksi oleh kelompok tani Dusun Kebonpete di lereng Gunung Merbabu. Menggunakan biji kopi Robusta pilihan hasil petik merah dari kebun warga, biji kopi diolah dengan metode sangrai tradisional untuk menghasilkan aroma harum nan mantap. (Catatan: Koordinat lokasi masih memerlukan verifikasi lapangan).",
+      "tagline": "Kopi murni 100% tanpa campuran dari petik merah kebun Dusun Kebonpete.",
+      "cerita": "Kopi Djimpit Kebonpete dirintis tahun 2025 oleh Kelompok Jimpitan RT 04 Dusun Kebonpete. Berawal dari tradisi jimpitan warga, usaha ini mengolah hasil panen kopi petik merah petani lokal Kebonpete menjadi Roast Beans dan Kopi Bubuk Tubruk berkualitas murni.",
       "jam_operasional": {
         "buka": "08:00",
         "tutup": "17:00",
-        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+        "hari": ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
       },
       "kontak": {
-        "whatsapp": "6281299887766",
-        "telp": "6281299887766"
+        "whatsapp": "6283842082976",
+        "telp": "6283842082976",
+        "instagram": "@kopidjimpitkebonpete"
       },
-      "harga_kisaran": "Rp 15.000 - Rp 40.000",
-      "produk_unggulan": "Kopi Bubuk Robusta Kebonpete",
-      "pemilik": "Pak Djimpit / Kelompok Tani Kebonpete",
+      "harga_kisaran": "Rp 10.000 - Rp 190.000",
+      "produk_unggulan": "Roast Beans & Kopi Bubuk Tubruk Murni",
+      "pemilik": "Kelompok Jimpitan RT 04 Kebonpete",
       "unggulan": true,
       "aktif": true,
-      "tahun_berdiri": 2018
+      "tahun_berdiri": 2025
     }
   ]
 }

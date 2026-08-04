@@ -83,14 +83,14 @@ INSERT OR REPLACE INTO umkm (
   2018, 0, 1
 ),
 (
-  'umkm-007', 'Kopi Djimpit', 'kopi', 'Kebonpete', 'Pak Djimpit',
+  'umkm-007', 'Kopi Djimpit Kebonpete', 'kopi', 'Kebonpete', 'Kelompok Jimpitan RT 04',
   -7.3520, 110.4530,
-  'Kopi bubuk Robusta murni khas Dusun Kebonpete hasil petik merah petani lokal.',
-  'Kopi Djimpit diproduksi oleh kelompok tani Dusun Kebonpete di lereng Gunung Merbabu. (Catatan: Koordinat lokasi memerlukan verifikasi lapangan).',
-  '08:00', '17:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"]',
-  'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
-  '["https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=600&q=80"]',
-  '6281299887766', '6281299887766',
-  'Kopi Bubuk Robusta Kebonpete', 'Rp 15.000 - Rp 40.000',
-  2018, 1, 1
+  'Kopi murni 100% tanpa campuran dari petik merah kebun Dusun Kebonpete.',
+  'Kopi Djimpit Kebonpete dirintis tahun 2025 oleh Kelompok Jimpitan RT 04 Dusun Kebonpete. Berawal dari tradisi jimpitan warga, usaha ini mengolah hasil panen kopi petik merah petani lokal Kebonpete menjadi Roast Beans dan Kopi Bubuk Tubruk berkualitas murni.',
+  '08:00', '17:00', '["Senin","Selasa","Rabu","Kamis","Jumat","Sabtu","Minggu"]',
+  'assets/images/kopi-djimpit-main.jpg',
+  '["assets/images/kopi-djimpit-thumb1.jpg","assets/images/kopi-djimpit-thumb2.jpg"]',
+  '6283842082976', '6283842082976',
+  'Roast Beans & Kopi Bubuk Tubruk Murni', 'Rp 10.000 - Rp 190.000',
+  2025, 1, 1
 );
