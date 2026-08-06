@@ -247,44 +247,15 @@ function buildPage(u, cat, isOpen, data) {
               : ""
           }
 
-          ${
-            jam?.buka
-              ? `
-          <!-- Jam Operasional -->
-          <div class="detail-section reveal">
-            <h2 class="detail-section__heading">Jam Operasional</h2>
-            <table class="hours-table" aria-label="Jadwal jam buka">
-              <tbody>
-                ${days
-                  .map((day) => {
-                    const active = !jam.hari || jam.hari.includes(day);
-                    const today = new Date().toLocaleDateString("id-ID", {
-                      weekday: "long",
-                    });
-                    return `<tr class="${day === today ? "is-today" : ""}">
-                    <td>${day}${day === today ? ' <span style="color:var(--sienna);font-size:10px;">(Hari ini)</span>' : ""}</td>
-                    <td>${active ? `${jam.buka} – ${jam.tutup}` : '<span style="color:var(--text-subtle)">Tutup</span>'}</td>
-                  </tr>`;
-                  })
-                  .join("")}
-              </tbody>
-            </table>
-          </div>`
-              : ""
-          }
-
           <!-- Mini Map -->
           ${
             u.koordinat
               ? `
           <div class="detail-section reveal">
-            <h2 class="detail-section__heading">Lokasi di Peta</h2>
+            <h2 class="detail-section__heading">Lokasi Dusun ${u.dusun || "Polobogo"}</h2>
             <div class="detail-map-embed">
               <div id="umkm-mini-map"></div>
             </div>
-            <p style="margin-top:var(--sp-3);font-family:var(--font-ui);font-size:var(--text-xs);color:var(--text-subtle);">
-              Koordinat: ${u.koordinat[0].toFixed(5)}, ${u.koordinat[1].toFixed(5)} · Dusun ${u.dusun}, Desa Polobogo
-            </p>
           </div>`
               : ""
           }
@@ -294,37 +265,9 @@ function buildPage(u, cat, isOpen, data) {
         <!-- SIDEBAR -->
         <aside class="detail-sidebar" aria-label="Informasi UMKM">
 
-          <!-- Status -->
+          <!-- Info Usaha -->
           <div class="info-card reveal-scale">
-            <div class="info-card__head">Status Usaha</div>
-            <div class="info-card__body">
-              <div class="info-row">
-                <svg class="info-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span class="info-row__label">Sekarang</span>
-                <span class="info-row__val">
-                  <span class="status-badge ${isOpen ? "open" : "closed"}">${isOpen ? "Buka" : "Tutup"}</span>
-                </span>
-              </div>
-              ${
-                jam?.buka
-                  ? `<div class="info-row">
-                <svg class="info-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span class="info-row__label">Jam</span>
-                <span class="info-row__val">${jam.buka} – ${jam.tutup}</span>
-              </div>
-              <div class="info-row">
-                <svg class="info-row__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span class="info-row__label">Hari</span>
-                <span class="info-row__val">${hariStr}</span>
-              </div>`
-                  : ""
-              }
-            </div>
-          </div>
-
-          <!-- Info -->
-          <div class="info-card reveal-scale reveal-delay-1">
-            <div class="info-card__head">Informasi</div>
+            <div class="info-card__head">Informasi Usaha</div>
             <div class="info-card__body">
               ${
                 u.pemilik

@@ -479,7 +479,7 @@
 /* ── KUNCEN SHOWCASE SECTION ──────────────────────────────── */
 .kuncen-showcase {
   background-color: var(--bg-cream);
-  padding: var(--sp-20) 0;
+  padding: var(--sp-12) 0 var(--sp-20) 0;
   border-top: 1px solid var(--border-warm);
   border-bottom: 1px solid var(--border-warm);
 }
@@ -488,19 +488,31 @@
   background: linear-gradient(145deg, #1C120A 0%, #2A1B10 100%);
   border: 1px solid rgba(240, 230, 207, 0.12);
   border-radius: var(--r-xl);
-  padding: var(--sp-8);
+  padding: var(--sp-5);
   box-shadow: var(--shadow-xl);
   color: var(--text-on-dark);
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
-@media (min-width: 768px) { .kuncen-card { padding: var(--sp-12); } }
+@media (min-width: 640px) { .kuncen-card { padding: var(--sp-8); } }
+@media (min-width: 1024px) { .kuncen-card { padding: var(--sp-12); } }
 
 .kuncen-card__grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--sp-8);
+  gap: var(--sp-6);
   align-items: center;
+  width: 100%;
+  max-width: 100%;
 }
-@media (min-width: 992px) { .kuncen-card__grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--sp-12); } }
+@media (min-width: 992px) { .kuncen-card__grid { grid-template-columns: 1.1fr 0.9fr; gap: var(--sp-10); } }
+
+.kuncen-card__content {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 
 .kuncen-card__badge-wrap {
   display: flex;
@@ -519,64 +531,67 @@
   color: var(--amber);
   font-family: var(--font-ui);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  padding: 0.3rem 0.8rem;
+  font-weight: 600;
+  padding: 4px 12px;
   border-radius: var(--r-full);
+  letter-spacing: var(--tracking-wide);
 }
 
 .kuncen-tag {
   display: inline-flex;
-  background: rgba(74, 124, 89, 0.2);
+  align-items: center;
+  gap: 4px;
+  background: rgba(74, 124, 89, 0.18);
   border: 1px solid rgba(74, 124, 89, 0.35);
-  color: #6FCF97;
+  color: #79C289;
   font-family: var(--font-ui);
   font-size: var(--text-xs);
   font-weight: 600;
-  padding: 0.3rem 0.8rem;
+  padding: 4px 12px;
   border-radius: var(--r-full);
 }
 
 .kuncen-card__title {
   font-family: var(--font-display);
-  font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+  font-size: clamp(var(--text-xl), 5vw, var(--text-4xl));
   font-weight: 700;
   color: var(--text-on-dark);
-  line-height: var(--leading-tight);
   margin-bottom: var(--sp-2);
+  line-height: var(--leading-tight);
 }
 
 .kuncen-card__tagline {
   font-family: var(--font-accent);
   font-style: italic;
-  font-size: var(--text-base);
-  color: var(--sienna-light);
-  margin-bottom: var(--sp-5);
+  font-size: clamp(var(--text-xs), 3vw, var(--text-lg));
+  color: var(--amber-light);
+  margin-bottom: var(--sp-4);
 }
 
 .kuncen-card__desc {
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  color: rgba(240, 230, 207, 0.70);
+  color: rgba(240, 230, 207, 0.85);
   line-height: var(--leading-relaxed);
   margin-bottom: var(--sp-6);
 }
 
 .kuncen-card__feats {
   list-style: none;
-  padding: 0; margin: 0 0 var(--sp-6) 0;
+  padding: 0;
+  margin: 0 0 var(--sp-6) 0;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
 }
+
 .kuncen-card__feats li {
-  font-family: var(--font-ui);
-  font-size: var(--text-xs);
-  color: rgba(240, 230, 207, 0.85);
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: rgba(240, 230, 207, 0.9);
 }
 
 .kuncen-card__actions {
@@ -584,6 +599,18 @@
   align-items: center;
   gap: var(--sp-4);
   flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 639px) {
+  .kuncen-card__actions .btn {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
 }
 
 .kuncen-card__hours {
@@ -596,27 +623,42 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .kuncen-main-img {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
   object-fit: cover;
   border-radius: var(--r-lg);
   border: 1px solid rgba(240, 230, 207, 0.15);
+  display: block;
+  box-sizing: border-box;
 }
 
 .kuncen-gallery-thumb {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--sp-3);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .kuncen-gallery-thumb img {
   width: 100%;
+  max-width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--r-md);
   border: 1px solid rgba(240, 230, 207, 0.1);
+  display: block;
+  box-sizing: border-box;
 }
 
 /* Seasonal status badge */

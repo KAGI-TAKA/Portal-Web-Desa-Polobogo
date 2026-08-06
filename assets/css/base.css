@@ -200,6 +200,18 @@ section { position: relative; overflow: hidden; }
   cursor: pointer;
   border: none;
   white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .btn {
+    white-space: normal;
+    word-break: break-word;
+    padding: 0.65rem 1rem;
+    font-size: var(--text-xs);
+  }
 }
 
 .btn-primary {
@@ -254,7 +266,7 @@ section { position: relative; overflow: hidden; }
 }
 
 .btn-sm { padding: 0.45rem 1rem; font-size: var(--text-xs); }
-.btn-lg { padding: 0.9rem 2rem; font-size: var(--text-base); }
+.btn-lg { padding: 0.85rem 1.5rem; font-size: clamp(var(--text-xs), 3.5vw, var(--text-base)); max-width: 100%; }
 
 /* ── BADGE / CHIP ───────────────────────────────────────── */
 .chip {
