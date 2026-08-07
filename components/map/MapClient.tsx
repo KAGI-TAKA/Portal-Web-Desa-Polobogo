@@ -18,7 +18,7 @@ export default function MapClient({ umkmList }: Props) {
   useEffect(() => {
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
-    // Center coordinates: Desa Polobogo (-7.3508, 110.4552)
+    // Default Center coordinates: Desa Polobogo (-7.3508, 110.4552)
     const map = L.map(mapContainerRef.current, {
       center: [-7.3508, 110.4552],
       zoom: 15,
@@ -38,9 +38,14 @@ export default function MapClient({ umkmList }: Props) {
 
     mapInstanceRef.current = map;
 
+    const markerGroup = L.featureGroup();
+
     // Add markers for each UMKM
     umkmList.forEach((u) => {
-      if (!u.lat || !u.lng) return;
+      const rawLat = typeof u.lat === "string" ? parseFloat(String(u.lat).replace(",", ".")) : u.lat;
+      const rawLng = typeof u.lng === "string" ? parseFloat(String(u.lng).replace(",", ".")) : u.lng;
+
+      if (isNaN(rawLat) || isNaN(rawLng) || rawLat === 0 || rawLng === 0) return;
 
       const kategori = getKategoriInfo(u.kategori);
 
@@ -55,13 +60,13 @@ export default function MapClient({ umkmList }: Props) {
         popupAnchor: [0, -28],
       });
 
-      const gmapsUrl = u.gmaps_url || `https://maps.google.com/?q=${u.lat},${u.lng}`;
+      const gmapsUrl = u.gmaps_url || `https://maps.google.com/?q=${rawLat},${rawLng}`;
       const waUrl = u.kontak_wa ? `https://wa.me/${u.kontak_wa}` : null;
 
       const popupContent = `
         <div class="${styles.popupContainer}">
           <div class="${styles.popupImageWrap}">
-            <img src="${u.foto_url || '/images/kuncen-main.jpg'}" alt="${u.nama}" class="${styles.popupImg}" />
+            <img src="${u.foto_url || '/images/kopi-djimpit-main.jpg'}" alt="${u.nama}" class="${styles.popupImg}" />
           </div>
           <div class="${styles.popupBody}">
             <span class="${styles.popupBadge}" style="background-color: ${kategori.warna}20; color: ${kategori.warna};">
@@ -80,10 +85,20 @@ export default function MapClient({ umkmList }: Props) {
         </div>
       `;
 
-      L.marker([u.lat, u.lng], { icon: customIcon })
-        .addTo(map)
-        .bindPopup(popupContent);
+      const marker = L.marker([rawLat, rawLng], { icon: customIcon }).bindPopup(popupContent);
+      markerGroup.addLayer(marker);
     });
+
+    markerGroup.addTo(map);
+
+    // Otomatis menyesuaikan viewport peta ke seluruh marker jika ada marker
+    if (markerGroup.getLayers().length > 0) {
+      try {
+        map.fitBounds(markerGroup.getBounds().pad(0.15));
+      } catch {
+        // Fallback jika hanya 1 marker
+      }
+    }
 
     return () => {
       map.remove();

@@ -14,7 +14,7 @@ const FALLBACK_DATA: Umkm[] = [
     pemilik: "Kelompok Jimpitan RT 04 Kebonpete",
     tagline: "Kopi murni 100% tanpa campuran dari petik merah kebun Dusun Kebonpete, lereng Merbabu.",
     cerita:
-      "Kopi Djimpit Kebonpete dirintis tahun 2025 oleh Kelompok Jimpitan RT 04 Dusun Kebonpete. Berawal dari tradisi jimpitan warga, usaha ini mengolah hasil panen kopi petik merah petani lokal Kebonpete menjadi Roast Beans dan Kopi Bubuk Tubruk berkualitas murni — tanpa campuran, tanpa bahan tambahan. Nama 'Djimpit' berasal dari bahasa Jawa yang berarti sejumput, menggambarkan cara petik merah satu per satu yang dilakukan dengan teliti.",
+      "Kopi Djimpit Kebonpete dirintis tahun 2025 oleh Kelompok Jimpitan RT 04 Dusun Kebonpete. Berawal dari tradisi jimpitan warga, usaha ini mengolah hasil panen kopi petik merah petani lokal Kebonpete menjadi Roast Beans dan Kopi Bubuk Tubruk berkualitas murni — tanpa campuran, tanpa bahan tambahan.",
     jam_buka: "08:00",
     jam_tutup: "17:00",
     hari: "Senin – Minggu",
@@ -28,8 +28,7 @@ const FALLBACK_DATA: Umkm[] = [
 ];
 
 /**
- * Validasi URL foto. Jika kosong, mengandung placeholder,
- * atau bukan URL/path valid, berikan fallback gambar default yang aman.
+ * Validasi URL foto.
  */
 function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-main.jpg"): string {
   if (!url) return defaultFallback;
@@ -61,37 +60,119 @@ function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-m
 }
 
 /**
+ * Helper untuk parse koordinat latitude / longitude.
+ * Mendukung format desimal koma Indonesia (-7,3520 -> -7.3520).
+ */
+function parseCoordinate(val?: string): number {
+  if (!val) return NaN;
+  const clean = val.trim().replace(/"/g, "").replace(",", ".");
+  const num = parseFloat(clean);
+  return isNaN(num) ? NaN : num;
+}
+
+/**
+ * Interface mapping indeks kolom berdasarkan header CSV
+ */
+type ColumnIndexMap = {
+  id: number;
+  nama: number;
+  kategori: number;
+  dusun: number;
+  pemilik: number;
+  tagline: number;
+  cerita: number;
+  jam_buka: number;
+  jam_tutup: number;
+  hari: number;
+  lat: number;
+  lng: number;
+  kontak_wa: number;
+  foto_url: number;
+  aktif: number;
+  gmaps_url: number;
+};
+
+// Default column mapping (jika tidak ada header)
+const DEFAULT_MAP: ColumnIndexMap = {
+  id: 0,
+  nama: 1,
+  kategori: 2,
+  dusun: 3,
+  pemilik: 4,
+  tagline: 5,
+  cerita: 6,
+  jam_buka: 7,
+  jam_tutup: 8,
+  hari: 9,
+  lat: 10,
+  lng: 11,
+  kontak_wa: 12,
+  foto_url: 13,
+  aktif: 14,
+  gmaps_url: 15,
+};
+
+/**
+ * Temukan indeks kolom secara dinamis dari baris header CSV
+ */
+function createColumnMap(headerRow: string[]): ColumnIndexMap {
+  const map = { ...DEFAULT_MAP };
+  headerRow.forEach((col, idx) => {
+    const key = col.toLowerCase().trim().replace(/[^a-z0-9_]/g, "");
+    if (key === "id") map.id = idx;
+    else if (key === "nama" || key === "nama_umkm" || key === "nama_usaha") map.nama = idx;
+    else if (key === "kategori" || key === "kategori_usaha") map.kategori = idx;
+    else if (key === "dusun" || key === "lokasi_dusun") map.dusun = idx;
+    else if (key === "pemilik" || key === "nama_pemilik") map.pemilik = idx;
+    else if (key === "tagline" || key === "deskripsi_singkat") map.tagline = idx;
+    else if (key === "cerita" || key === "deskripsi_lengkap") map.cerita = idx;
+    else if (key === "jam_buka" || key === "buka") map.jam_buka = idx;
+    else if (key === "jam_tutup" || key === "tutup") map.jam_tutup = idx;
+    else if (key === "hari" || key === "hari_operasional") map.hari = idx;
+    else if (key === "lat" || key === "latitude" || key === "koordinat_lat") map.lat = idx;
+    else if (key === "lng" || key === "long" || key === "longitude" || key === "koordinat_lng") map.lng = idx;
+    else if (key === "kontak_wa" || key === "wa" || key === "whatsapp" || key === "no_wa") map.kontak_wa = idx;
+    else if (key === "foto_url" || key === "foto" || key === "gambar") map.foto_url = idx;
+    else if (key === "aktif" || key === "status") map.aktif = idx;
+    else if (key === "gmaps_url" || key === "gmaps" || key === "link_gmaps") map.gmaps_url = idx;
+  });
+  return map;
+}
+
+/**
  * Parse satu baris CSV menjadi objek Umkm.
  */
-function parseRow(values: string[]): Umkm | null {
-  if (!values[0] || values[0].toLowerCase().trim() === "id") return null;
+function parseRow(values: string[], colMap: ColumnIndexMap): Umkm | null {
+  const idVal = values[colMap.id]?.trim();
+  if (!idVal || idVal.toLowerCase() === "id") return null;
 
-  const aktif = values[14]?.toLowerCase().trim();
-  if (aktif === "false" || aktif === "0" || aktif === "tidak") return null;
+  const aktifRaw = values[colMap.aktif]?.toLowerCase().trim();
+  // Hanya skip jika aktif secara eksplisit bernilai false/0/tidak
+  if (aktifRaw === "false" || aktifRaw === "0" || aktifRaw === "tidak") return null;
 
-  const lat = parseFloat(values[10]);
-  const lng = parseFloat(values[11]);
-  if (isNaN(lat) || isNaN(lng)) return null;
+  const lat = parseCoordinate(values[colMap.lat]);
+  const lng = parseCoordinate(values[colMap.lng]);
 
-  const fotoRaw = values[13]?.trim();
+  // Jika koordinat tidak valid, tetap buat objek UMKM tetapi tanpa lat/lng agar tidak merusak direktori
+  const fotoRaw = values[colMap.foto_url]?.trim();
 
   return {
-    id: values[0]?.trim() || "",
-    nama: values[1]?.trim() || "UMKM Polobogo",
-    kategori: (values[2]?.trim().toLowerCase() || "jasa") as KategoriUmkm,
-    dusun: values[3]?.trim() || "Polobogo",
-    pemilik: values[4]?.trim() || "",
-    tagline: values[5]?.trim() || "",
-    cerita: values[6]?.trim() || "",
-    jam_buka: values[7]?.trim() || "",
-    jam_tutup: values[8]?.trim() || "",
-    hari: values[9]?.trim() || "",
-    lat,
-    lng,
-    kontak_wa: values[12]?.trim().replace(/\D/g, "") || "",
+    id: idVal,
+    nama: values[colMap.nama]?.trim() || "UMKM Polobogo",
+    kategori: (values[colMap.kategori]?.trim().toLowerCase() || "jasa") as KategoriUmkm,
+    dusun: values[colMap.dusun]?.trim() || "Polobogo",
+    pemilik: values[colMap.pemilik]?.trim() || "",
+    tagline: values[colMap.tagline]?.trim() || "",
+    cerita: values[colMap.cerita]?.trim() || "",
+    jam_buka: values[colMap.jam_buka]?.trim() || "",
+    jam_tutup: values[colMap.jam_tutup]?.trim() || "",
+    hari: values[colMap.hari]?.trim() || "",
+    lat: isNaN(lat) ? -7.3508 : lat,
+    lng: isNaN(lng) ? 110.4552 : lng,
+    kontak_wa: values[colMap.kontak_wa]?.trim().replace(/\D/g, "") || "",
     foto_url: sanitizeFotoUrl(fotoRaw),
     aktif: true,
-    gmaps_url: values[15]?.trim() || undefined,
+    gmaps_url: values[colMap.gmaps_url]?.trim() || undefined,
   };
 }
 
@@ -124,9 +205,18 @@ function parseCsv(csv: string): Umkm[] {
     rows.push(values);
   }
 
+  if (rows.length === 0) return [];
+
+  // Cek apakah baris pertama adalah header
+  const firstRow = rows[0];
+  const isHeader = firstRow[0]?.toLowerCase().trim() === "id" || firstRow[1]?.toLowerCase().trim() === "nama";
+  
+  const colMap = isHeader ? createColumnMap(firstRow) : DEFAULT_MAP;
+  const dataRows = isHeader ? rows.slice(1) : rows;
+
   const umkmList: Umkm[] = [];
-  for (const row of rows) {
-    const umkm = parseRow(row);
+  for (const row of dataRows) {
+    const umkm = parseRow(row, colMap);
     if (umkm) umkmList.push(umkm);
   }
 
@@ -157,7 +247,7 @@ export async function getUmkmData(): Promise<Umkm[]> {
     const data = parseCsv(csv);
 
     if (data.length === 0) {
-      console.warn("[getUmkmData] CSV berhasil di-fetch tapi tidak ada data. Cek format spreadsheet.");
+      console.warn("[getUmkmData] CSV berhasil di-fetch tapi tidak ada data valid. Menggunakan fallback.");
       return FALLBACK_DATA;
     }
 
