@@ -5,25 +5,45 @@
 import type { Umkm, KategoriUmkm } from "@/types/umkm";
 
 // Fallback data untuk development jika Google Sheets belum dikonfigurasi
+// Data ini adalah UMKM asli Desa Polobogo hasil survei KKN GIAT 16 UNNES 2026
 const FALLBACK_DATA: Umkm[] = [
   {
     id: "umkm-001",
+    nama: "Agrowisata Lemon & Tani Kuncen",
+    kategori: "pertanian",
+    dusun: "Polobogo",
+    pemilik: "Kelompok Tani Makmur Kuncen",
+    tagline: "Agrowisata unggulan Desa Polobogo: kebun lemon California 20 Ha, view Rawa Pening & Gunung Ungaran, fasilitas lengkap.",
+    cerita:
+      "Berdiri sejak 2019 dan dikelola oleh Kelompok Tani Makmur Kuncen, Agrowisata Kuncen adalah destinasi wisata alam dan edukasi pertanian di Dusun Polobogo. Berlahan seluas 20 hektar di ketinggian 700 mdpl, agrowisata ini menawarkan pengalaman unik: panorama Rawa Pening, siluet Kota Salatiga, dan megahnya Gunung Ungaran. Fasilitas tersedia: gazebo, restoran olahan lemon, embung, area outbound, dan camping overnight.",
+    jam_buka: "08:00",
+    jam_tutup: "16:00",
+    hari: "Sabtu – Minggu",
+    lat: -7.3508,
+    lng: 110.4552,
+    kontak_wa: "6285511223344",
+    foto_url: "/images/kuncen-main.jpg",
+    aktif: true,
+    gmaps_url: "",
+  },
+  {
+    id: "umkm-002",
     nama: "Kopi Djimpit Kebonpete",
     kategori: "kopi",
     dusun: "Kebonpete",
-    pemilik: "Kelompok Tani Kebonpete",
-    tagline: "Kopi arabika single origin lereng Merbabu, dipetik merah, diproses natural.",
+    pemilik: "Kelompok Jimpitan RT 04 Kebonpete",
+    tagline: "Kopi murni 100% tanpa campuran dari petik merah kebun Dusun Kebonpete, lereng Merbabu.",
     cerita:
-      "Kopi Djimpit adalah kopi arabika lokal yang tumbuh di ketinggian ±1.200 mdpl di Dusun Kebonpete, Desa Polobogo. Dikelola oleh kelompok tani setempat, kopi ini diproses secara natural — dijemur langsung dengan kulitnya di bawah sinar matahari, menghasilkan cita rasa fruity dan body yang kuat. Nama 'Djimpit' diambil dari kata dalam bahasa Jawa yang berarti 'sejumput' — menggambarkan cara petik merah satu-per-satu yang dilakukan dengan teliti oleh para petani.",
+      "Kopi Djimpit Kebonpete dirintis tahun 2025 oleh Kelompok Jimpitan RT 04 Dusun Kebonpete. Berawal dari tradisi jimpitan warga, usaha ini mengolah hasil panen kopi petik merah petani lokal Kebonpete menjadi Roast Beans dan Kopi Bubuk Tubruk berkualitas murni — tanpa campuran, tanpa bahan tambahan. Nama 'Djimpit' berasal dari bahasa Jawa yang berarti sejumput, menggambarkan cara petik merah satu per satu yang dilakukan dengan teliti.",
     jam_buka: "08:00",
-    jam_tutup: "16:00",
-    hari: "Senin – Sabtu",
-    lat: -7.3510,
-    lng: 110.4542,
-    kontak_wa: "6281234567890",
-    foto_url: "/images/kopi-djimpit-placeholder.jpg",
+    jam_tutup: "17:00",
+    hari: "Senin – Minggu",
+    lat: -7.3520,
+    lng: 110.4530,
+    kontak_wa: "6283842082976",
+    foto_url: "/images/kopi-djimpit-main.jpg",
     aktif: true,
-    gmaps_url: "https://maps.app.goo.gl/example",
+    gmaps_url: "",
   },
 ];
 

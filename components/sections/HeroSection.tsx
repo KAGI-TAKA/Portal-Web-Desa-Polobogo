@@ -32,14 +32,15 @@ export default function HeroSection() {
 
         {/* Headline */}
         <h1 className={styles.headline}>
-          Produk Lokal <br />
-          <em className={styles.headlineAccent}>Lereng Merbabu</em>
+          Potensi Lokal <br />
+          <em className={styles.headlineAccent}>Desa Polobogo</em>
         </h1>
 
         {/* Subheadline */}
         <p className={styles.sub}>
-          Temukan UMKM unggulan, kopi arabika single origin,
-          dan kekayaan lokal Desa Polobogo di ujung jari Anda.
+          Dari agrowisata lemon Kuncen, kopi petik merah Kebonpete,
+          hingga kerajinan tangan warga — temukan UMKM unggulan
+          Desa Polobogo di satu portal.
         </p>
 
         {/* CTAs */}

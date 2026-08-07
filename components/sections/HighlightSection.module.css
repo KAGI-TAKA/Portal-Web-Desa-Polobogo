@@ -80,6 +80,22 @@
   -webkit-backdrop-filter: blur(8px);
 }
 
+.featuredStar {
+  position: absolute;
+  top: var(--p-sp-4);
+  right: var(--p-sp-4);
+  z-index: 2;
+  background: rgba(200, 132, 26, 0.92);
+  color: var(--p-parchment);
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--p-r-full);
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
 .featuredContent {
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -127,7 +143,37 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--p-sp-4);
-  grid-template-rows: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+}
+
+/* Second card — Kopi Djimpit */
+.secondCard {
+  border-radius: var(--p-r-xl);
+  overflow: hidden;
+  position: relative;
+  background: var(--p-espresso);
+}
+
+.secondImage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 220px;
+}
+
+@media (min-width: 768px) {
+  .secondImage {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.secondContent {
+  padding: var(--p-sp-5) !important;
+}
+
+.secondNama {
+  font-size: var(--p-text-xl) !important;
 }
 
 /* Info Card */

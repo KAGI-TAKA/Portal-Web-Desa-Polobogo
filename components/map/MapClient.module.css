@@ -1,0 +1,136 @@
+.mapWrapper {
+  position: relative;
+  width: 100%;
+  border-radius: var(--p-r-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border);
+}
+
+.mapContainer {
+  width: 100%;
+  height: 600px;
+  max-height: 70vh;
+  z-index: 1;
+}
+
+/* Custom Marker Pin */
+.customMarker {
+  background: transparent;
+  border: none;
+}
+
+.markerPin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-spring);
+}
+
+.markerPin:hover {
+  transform: rotate(-45deg) scale(1.15);
+}
+
+.markerPin span {
+  transform: rotate(45deg);
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* Popup Styling */
+.popupContainer {
+  font-family: var(--font-ui);
+}
+
+.popupImageWrap {
+  width: 100%;
+  height: 120px;
+  overflow: hidden;
+  background: var(--p-mist);
+}
+
+.popupImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.popupBody {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.popupBadge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 99px;
+  width: fit-content;
+  letter-spacing: 0.05em;
+}
+
+.popupTitle {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--p-ink);
+  line-height: 1.2;
+  margin: 2px 0 0 0;
+}
+
+.popupTagline {
+  font-size: 12px;
+  color: #5C4A38;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.popupMeta {
+  font-size: 11px;
+  color: #8C7A68;
+  margin: 2px 0 0 0;
+}
+
+.popupActions {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.popupBtnGmaps {
+  flex: 1;
+  background: var(--p-sienna);
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.popupBtnGmaps:hover {
+  background: var(--p-sienna-hover);
+}
+
+.popupBtnWa {
+  background: #25D366;
+  color: #ffffff !important;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 6px;
+  text-decoration: none !important;
+  text-align: center;
+}
