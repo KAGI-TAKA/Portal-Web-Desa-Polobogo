@@ -2,7 +2,7 @@ import Image from "next/image";
 import styles from "./KuncenShowcaseSection.module.css";
 
 export default function KuncenShowcaseSection() {
-  const gmapsUrl = "https://maps.google.com/?q=-7.341543061150371,110.4561601401459";
+  const gmapsUrl = "https://maps.google.com/?q=-7.339293902022755,110.45690062790754";
 
   return (
     <section className={`section ${styles.section}`} aria-label="Sorotan Utama Agrowisata Kuncen">
@@ -110,7 +110,7 @@ export default function KuncenShowcaseSection() {
                 </li>
               </ul>
 
-              {/* Actions (Tanpa WhatsApp) */}
+              {/* Actions */}
               <div className={styles.actions}>
                 <a
                   href={gmapsUrl}
