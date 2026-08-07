@@ -16,9 +16,7 @@ export default function HeroSection() {
           sizes="100vw"
           className={styles.bgImage}
         />
-        {/* Grain texture overlay */}
         <div className={styles.grain} aria-hidden="true" />
-        {/* Gradient overlay */}
         <div className={styles.overlay} aria-hidden="true" />
       </div>
 
@@ -32,27 +30,28 @@ export default function HeroSection() {
 
         {/* Headline */}
         <h1 className={styles.headline}>
-          Potensi Lokal <br />
+          Potensi Ekonomi <br />
           <em className={styles.headlineAccent}>Desa Polobogo</em>
         </h1>
 
-        {/* Subheadline */}
+        {/* Subheadline netral untuk semua kategori usaha */}
         <p className={styles.sub}>
-          Dari agrowisata lemon Kuncen, kopi petik merah Kebonpete,
-          hingga kerajinan tangan warga — temukan UMKM unggulan
-          Desa Polobogo di satu portal.
+          Dari agrowisata unggulan, kuliner khas, kerajinan warga, hingga produk pertanian —
+          jelajahi seluruh katalog usaha lokal di lereng Gunung Merbabu.
         </p>
 
         {/* CTAs */}
         <div className={styles.ctas}>
           <Link href="/peta" className="btn btn--primary">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-              <path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
+              <line x1="8" y1="2" x2="8" y2="18"/>
+              <line x1="16" y1="6" x2="16" y2="22"/>
             </svg>
-            Jelajahi Peta
+            Jelajahi Peta UMKM
           </Link>
           <Link href="/direktori" className="btn btn--outline-light">
-            Lihat Direktori UMKM
+            Lihat Katalog Direktori
           </Link>
         </div>
 
@@ -60,7 +59,7 @@ export default function HeroSection() {
         <div className={styles.metaStrip}>
           <div className={styles.metaItem}>
             <span className={styles.metaNum}>9</span>
-            <span className={styles.metaLabel}>Dusun</span>
+            <span className={styles.metaLabel}>Dusun Wilayah</span>
           </div>
           <div className={styles.metaDivider} aria-hidden="true" />
           <div className={styles.metaItem}>
@@ -70,7 +69,7 @@ export default function HeroSection() {
           <div className={styles.metaDivider} aria-hidden="true" />
           <div className={styles.metaItem}>
             <span className={styles.metaNum}>1.200+</span>
-            <span className={styles.metaLabel}>mdpl</span>
+            <span className={styles.metaLabel}>mdpl Ketinggian</span>
           </div>
         </div>
       </div>

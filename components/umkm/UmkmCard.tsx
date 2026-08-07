@@ -9,9 +9,52 @@ type Props = {
   variant?: "default" | "featured";
 };
 
+function CategoryIcon({ name }: { name: string }) {
+  switch (name) {
+    case "coffee":
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+          <line x1="6" y1="2" x2="6" y2="4"/>
+          <line x1="10" y1="2" x2="10" y2="4"/>
+          <line x1="14" y1="2" x2="14" y2="4"/>
+        </svg>
+      );
+    case "utensils":
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M18 2v20"/>
+          <path d="M4 2v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2"/>
+          <path d="M8 2v18"/>
+        </svg>
+      );
+    case "sprout":
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M7 20h10"/>
+          <path d="M10 20c0-4.3 1.4-7 4-10 1.2 2.5 1.5 5 1 10"/>
+          <path d="M14 20a10.5 10.5 0 0 0-4-8 10 10 0 0 0-6 3 10.5 10.5 0 0 0 10 5Z"/>
+        </svg>
+      );
+    case "sparkles":
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+        </svg>
+      );
+    default:
+      return (
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+      );
+  }
+}
+
 export default function UmkmCard({ umkm, variant = "default" }: Props) {
   const kategori = getKategoriInfo(umkm.kategori);
-  const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20tertarik%20dengan%20produk%20Anda.`;
+  const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20menemukan%20usaha%20Anda%20di%20Portal%20UMKM%20Polobogo.`;
 
   return (
     <article
@@ -23,7 +66,7 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
       {/* Foto */}
       <div className={styles.imageWrap}>
         <Image
-          src={umkm.foto_url || "/images/kopi-djimpit-main.jpg"}
+          src={umkm.foto_url || "/images/kunci-main.jpg"}
           alt={`Foto ${umkm.nama}`}
           fill
           sizes={variant === "featured"
@@ -32,19 +75,30 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
           }
           className={styles.image}
         />
-        {/* Badge kategori */}
+        {/* Badge kategori dengan ikon SVG */}
         <span className={`${styles.badge} badge badge--${umkm.kategori}`}>
-          {kategori.ikon} {kategori.label}
+          <CategoryIcon name={kategori.ikonName} />
+          {kategori.label}
         </span>
       </div>
 
       {/* Konten */}
       <div className={styles.body}>
         <div className={styles.meta}>
-          <span className={styles.dusun}>📍 {umkm.dusun}</span>
+          <span className={styles.dusun}>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            Dusun {umkm.dusun}
+          </span>
           {umkm.jam_buka && (
             <span className={styles.jam}>
-              🕐 {umkm.jam_buka}–{umkm.jam_tutup}
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              {umkm.jam_buka}–{umkm.jam_tutup}
             </span>
           )}
         </div>
@@ -80,7 +134,10 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
               className="btn btn--outline btn--sm"
               aria-label={`Lihat lokasi ${umkm.nama} di Google Maps`}
             >
-              📍 Lokasi
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+              </svg>
+              Lokasi
             </a>
           )}
         </div>

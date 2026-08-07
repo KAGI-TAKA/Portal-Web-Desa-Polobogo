@@ -1,17 +1,13 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Umkm } from "@/types/umkm";
-import { getKategoriInfo } from "@/types/umkm";
+import UmkmCard from "@/components/umkm/UmkmCard";
 import styles from "./HighlightSection.module.css";
 
 type Props = { umkmList: Umkm[] };
 
 export default function HighlightSection({ umkmList }: Props) {
-  // Kuncen (pertanian/agrowisata) diutamakan sebagai featured — kontribusi ekonomi terbesar
-  const kuncen = umkmList.find((u) => u.id === "umkm-001") || umkmList[0];
-  const others  = umkmList.filter((u) => u.id !== kuncen?.id);
-
-  const kuncenKat = kuncen ? getKategoriInfo(kuncen.kategori) : getKategoriInfo("pertanian");
+  // Ambil hingga 6 UMKM untuk ditampilkan di halaman beranda
+  const displayItems = umkmList.slice(0, 6);
 
   return (
     <section className={`section ${styles.section}`}>
@@ -19,126 +15,42 @@ export default function HighlightSection({ umkmList }: Props) {
         {/* Section Header */}
         <div className={styles.header}>
           <div>
-            <p className="section-label">UMKM Unggulan</p>
-            <h2 className="section-title">
-              Dua Andalan<br />Desa Polobogo
-            </h2>
+            <p className="section-label">Usaha Lokal</p>
+            <h2 className="section-title">UMKM Pilihan</h2>
+            <p className={styles.headerSub}>
+              Jelajahi beragam produk pertanian, kuliner, kerajinan, dan jasa dari warga Desa Polobogo.
+            </p>
           </div>
           <Link href="/direktori" className={`btn btn--outline ${styles.seeAll}`}>
-            Lihat Direktori →
+            Lihat Semua direktori →
           </Link>
         </div>
 
-        {/* Bento Grid */}
-        <div className={styles.bento}>
+        {/* Scalable Grid System — Menampung N UMKM secara fleksibel */}
+        <div className={styles.grid}>
+          {displayItems.map((item, index) => (
+            <div key={item.id} className="reveal" style={{ transitionDelay: `${index * 80}ms` }}>
+              <UmkmCard umkm={item} />
+            </div>
+          ))}
+        </div>
 
-          {/* Card Besar — Agrowisata Kuncen (featured: kontribusi terbesar) */}
-          {kuncen && (
-            <article className={`${styles.bentoFeatured} reveal`}>
-              <div className={styles.featuredImage}>
-                <Image
-                  src={kuncen.foto_url || "/images/kuncen-main.jpg"}
-                  alt={`Foto ${kuncen.nama}`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 55vw"
-                  quality={85}
-                  className={styles.featuredImg}
-                />
-                <div className={styles.featuredOverlay} />
-
-                {/* Label unggulan */}
-                <div className={styles.featuredStar}>⭐ Unggulan Desa</div>
-
-                {/* Badge kategori */}
-                <span className={`badge badge--${kuncen.kategori} ${styles.featuredBadge}`}>
-                  {kuncenKat.ikon} {kuncenKat.label}
-                </span>
-
-                {/* Content overlay */}
-                <div className={styles.featuredContent}>
-                  <p className={styles.featuredDusun}>📍 {kuncen.dusun} · {kuncen.hari}</p>
-                  <h3 className={styles.featuredNama}>{kuncen.nama}</h3>
-                  <p className={styles.featuredTagline}>{kuncen.tagline}</p>
-                  <div className={styles.featuredActions}>
-                    <Link href="/direktori" className="btn btn--outline-light btn--sm">
-                      Lihat Detail →
-                    </Link>
-                    {kuncen.kontak_wa && (
-                      <a
-                        href={`https://wa.me/${kuncen.kontak_wa}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn--wa btn--sm"
-                      >
-                        WhatsApp
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </article>
-          )}
-
-          {/* Kolom kanan */}
-          <div className={styles.bentoRight}>
-
-            {/* Card UMKM lainnya (Kopi Djimpit) */}
-            {others.slice(0, 1).map((u, i) => {
-              const uKat = getKategoriInfo(u.kategori);
-              return (
-                <article key={u.id} className={`${styles.secondCard} reveal reveal--delay-${i + 1}`}>
-                  <div className={styles.secondImage}>
-                    <Image
-                      src={u.foto_url || "/images/kopi-djimpit-main.jpg"}
-                      alt={`Foto ${u.nama}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 40vw"
-                      quality={80}
-                      className={styles.featuredImg}
-                    />
-                    <div className={styles.featuredOverlay} />
-                    <span className={`badge badge--${u.kategori} ${styles.featuredBadge}`}>
-                      {uKat.ikon} {uKat.label}
-                    </span>
-                    <div className={`${styles.featuredContent} ${styles.secondContent}`}>
-                      <p className={styles.featuredDusun}>📍 {u.dusun}</p>
-                      <h3 className={`${styles.featuredNama} ${styles.secondNama}`}>{u.nama}</h3>
-                      <p className={styles.featuredTagline}>{u.tagline}</p>
-                      {u.kontak_wa && (
-                        <a
-                          href={`https://wa.me/${u.kontak_wa}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn btn--wa btn--sm"
-                          style={{ marginTop: "8px", width: "fit-content" }}
-                        >
-                          WhatsApp
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              );
-            })}
-
-            {/* Daftarkan CTA Card */}
-            <article className={`${styles.ctaCard} reveal reveal--delay-2`}>
-              <div className={styles.ctaIcon}>✨</div>
-              <h3 className={styles.ctaTitle}>Punya usaha di Polobogo?</h3>
-              <p className={styles.ctaDesc}>
-                Daftarkan UMKM Anda ke portal ini agar mudah ditemukan
-                oleh masyarakat dan wisatawan lereng Merbabu.
-              </p>
-              <a
-                href="https://wa.me/6283842082976?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20ke%20Portal%20Polobogo."
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn--outline btn--sm"
-              >
-                Daftarkan Sekarang
-              </a>
-            </article>
+        {/* Bottom Call to Action */}
+        <div className={styles.bottomCta}>
+          <div className={styles.ctaContent}>
+            <h3 className={styles.ctaTitle}>Ingin Usaha Anda Ditingkatkan Visibilitasnya?</h3>
+            <p className={styles.ctaDesc}>
+              Daftarkan UMKM Desa Polobogo Anda ke portal direktori digital secara gratis.
+            </p>
           </div>
+          <a
+            href="https://wa.me/6283842082976?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20ke%20Portal%20Polobogo."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn--primary"
+          >
+            Daftarkan UMKM Sekarang
+          </a>
         </div>
       </div>
     </section>

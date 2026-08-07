@@ -108,9 +108,9 @@
   margin-bottom: var(--p-sp-16);
 }
 
-.emptyIcon {
-  font-size: 3rem;
-  opacity: 0.5;
+.emptyIconSvg {
+  color: var(--color-text-subtle);
+  opacity: 0.6;
 }
 
 .emptyTitle {

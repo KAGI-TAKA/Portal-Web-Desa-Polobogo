@@ -7,12 +7,11 @@ import AboutSnippet from "@/components/sections/AboutSnippet";
 import ScrollRevealWrapper from "@/components/ui/ScrollRevealWrapper";
 
 export const metadata: Metadata = {
-  title: "Portal UMKM Desa Polobogo — Lereng Gunung Merbabu",
+  title: "Portal UMKM Polobogo — Katalog Usaha Desa Polobogo",
   description:
     "Portal resmi UMKM Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Direktori usaha lokal, peta UMKM, dan informasi desa di lereng Gunung Merbabu.",
 };
 
-// ISR: revalidate setiap 5 menit (sinkron dengan getUmkmData)
 export const revalidate = 300;
 
 export default async function HomePage() {
@@ -20,13 +19,13 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero — full viewport, no reveal needed */}
+      {/* Hero — full viewport */}
       <HeroSection />
 
-      {/* Stats — dark section, counters animate on scroll */}
+      {/* Stats — dark emerald section */}
       <StatsSection totalUmkm={umkmList.length} />
 
-      {/* UMKM Highlight — bento grid */}
+      {/* UMKM Pilihan — scalable grid */}
       <ScrollRevealWrapper>
         <HighlightSection umkmList={umkmList} />
       </ScrollRevealWrapper>

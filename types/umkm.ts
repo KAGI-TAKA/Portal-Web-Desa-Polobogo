@@ -30,16 +30,16 @@ export type PortalMeta = {
   tanggal_update: string;
 };
 
-// Konstanta kategori dengan label dan warna
+// Kategori config dengan label dan warna netral
 export const KATEGORI_CONFIG: Record<
   KategoriUmkm,
-  { label: string; warna: string; ikon: string }
+  { label: string; warna: string; ikonName: string }
 > = {
-  kopi:       { label: "Kopi & Minuman",         warna: "#6B3F2A", ikon: "☕" },
-  kuliner:    { label: "Kuliner",                warna: "#C0521F", ikon: "🍽️" },
-  kerajinan:  { label: "Kerajinan",              warna: "#7B5EA7", ikon: "🧶" },
-  pertanian:  { label: "Pertanian & Peternakan", warna: "#4A7C59", ikon: "🌾" },
-  jasa:       { label: "Jasa & Lainnya",         warna: "#5B6E8C", ikon: "🔧" },
+  kopi:       { label: "Kopi & Olahan",         warna: "#5C3A21", ikonName: "coffee" },
+  kuliner:    { label: "Kuliner",                warna: "#C0521F", ikonName: "utensils" },
+  kerajinan:  { label: "Kerajinan",              warna: "#6B5B95", ikonName: "sparkles" },
+  pertanian:  { label: "Pertanian & Peternakan", warna: "#2D6A4F", ikonName: "sprout" },
+  jasa:       { label: "Jasa & Lainnya",         warna: "#4A6080", ikonName: "wrench" },
 };
 
 /**

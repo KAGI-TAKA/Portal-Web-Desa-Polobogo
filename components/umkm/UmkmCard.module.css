@@ -16,7 +16,6 @@
   transform: translateY(-4px);
 }
 
-/* ── IMAGE ─────────────────────────────────────────────────── */
 .imageWrap {
   position: relative;
   width: 100%;
@@ -48,14 +47,15 @@
   position: absolute;
   top: var(--p-sp-3);
   left: var(--p-sp-3);
-  /* Overrides .badge from globals */
   font-size: 0.65rem;
-  padding: 3px 8px;
+  padding: 4px 10px;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-/* ── BODY ─────────────────────────────────────────────────── */
 .body {
   padding: var(--p-sp-5);
   display: flex;
@@ -68,7 +68,6 @@
   padding: var(--p-sp-6);
 }
 
-/* ── META ─────────────────────────────────────────────────── */
 .meta {
   display: flex;
   align-items: center;
@@ -81,15 +80,17 @@
   font-size: var(--p-text-xs);
   color: var(--color-text-subtle);
   font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
 }
 
-/* ── NAMA ─────────────────────────────────────────────────── */
 .nama {
   font-family: var(--font-display);
-  font-size: var(--p-text-xl);
+  font-size: var(--p-text-lg);
   font-weight: 700;
   color: var(--color-text);
-  line-height: 1.2;
+  line-height: 1.25;
   letter-spacing: -0.01em;
   margin-top: var(--p-sp-1);
 }
@@ -98,12 +99,10 @@
   font-size: clamp(var(--p-text-xl), 3vw, var(--p-text-3xl));
 }
 
-/* ── TAGLINE ───────────────────────────────────────────────── */
 .tagline {
   font-size: var(--p-text-sm);
   color: var(--color-text-muted);
   line-height: 1.6;
-  /* max 3 baris */
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -115,7 +114,6 @@
   -webkit-line-clamp: 4;
 }
 
-/* ── PEMILIK ───────────────────────────────────────────────── */
 .pemilik {
   font-size: var(--p-text-xs);
   color: var(--color-text-subtle);
@@ -124,7 +122,6 @@
   padding-top: var(--p-sp-2);
 }
 
-/* ── ACTIONS ───────────────────────────────────────────────── */
 .actions {
   display: flex;
   gap: var(--p-sp-2);

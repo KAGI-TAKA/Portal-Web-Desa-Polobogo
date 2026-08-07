@@ -26,7 +26,7 @@ export default function MapClient({ umkmList }: Props) {
       scrollWheelZoom: false,
     });
 
-    // CartoDB Positron / Voyage tiles for a modern minimalist look
+    // CartoDB Voyager tiles for modern clean mapping
     L.tileLayer(
       "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
       {
@@ -44,15 +44,15 @@ export default function MapClient({ umkmList }: Props) {
 
       const kategori = getKategoriInfo(u.kategori);
 
-      // Custom HTML Marker Icon
+      // Clean vector pin icon
       const customIcon = L.divIcon({
         className: styles.customMarker,
         html: `<div class="${styles.markerPin}" style="background-color: ${kategori.warna};">
-                 <span>${kategori.ikon}</span>
+                 <div class="${styles.markerDot}"></div>
                </div>`,
-        iconSize: [36, 36],
-        iconAnchor: [18, 36],
-        popupAnchor: [0, -32],
+        iconSize: [32, 32],
+        iconAnchor: [16, 32],
+        popupAnchor: [0, -28],
       });
 
       const gmapsUrl = u.gmaps_url || `https://maps.google.com/?q=${u.lat},${u.lng}`;
@@ -61,18 +61,18 @@ export default function MapClient({ umkmList }: Props) {
       const popupContent = `
         <div class="${styles.popupContainer}">
           <div class="${styles.popupImageWrap}">
-            <img src="${u.foto_url || '/images/kopi-djimpit-main.jpg'}" alt="${u.nama}" class="${styles.popupImg}" />
+            <img src="${u.foto_url || '/images/kuncen-main.jpg'}" alt="${u.nama}" class="${styles.popupImg}" />
           </div>
           <div class="${styles.popupBody}">
-            <span class="${styles.popupBadge}" style="background-color: ${kategori.warna}22; color: ${kategori.warna};">
-              ${kategori.ikon} ${kategori.label}
+            <span class="${styles.popupBadge}" style="background-color: ${kategori.warna}20; color: ${kategori.warna};">
+              ${kategori.label}
             </span>
             <h4 class="${styles.popupTitle}">${u.nama}</h4>
             <p class="${styles.popupTagline}">${u.tagline}</p>
-            <p class="${styles.popupMeta}">📍 Dusun ${u.dusun}</p>
+            <p class="${styles.popupMeta}">Dusun ${u.dusun}</p>
             <div class="${styles.popupActions}">
               <a href="${gmapsUrl}" target="_blank" rel="noopener noreferrer" class="${styles.popupBtnGmaps}">
-                📍 Buka Google Maps
+                Buka Google Maps →
               </a>
               ${waUrl ? `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="${styles.popupBtnWa}">WhatsApp</a>` : ''}
             </div>

@@ -1,38 +1,31 @@
 /* ============================================================
    GLOBALS.CSS — Portal UMKM Desa Polobogo
-   Design System: "Tanah & Kebun Merbabu"
+   Design System: "Hijau Alam Lereng Merbabu"
    Architecture: Three-Layer Token System
    ============================================================ */
 
-/* ── GOOGLE FONTS ───────────────────────────────────────────
-   Diimport via next/font di layout.tsx — lebih optimal
-   Didefinisikan sebagai CSS variable di sini sebagai fallback */
-
 /* ─────────────────────────────────────────────────────────── */
-/* LAYER 1 — PRIMITIVES (nilai mentah, tidak boleh dipakai langsung di komponen) */
+/* LAYER 1 — PRIMITIVES (nilai mentah) */
 /* ─────────────────────────────────────────────────────────── */
 :root {
-  /* Color Primitives */
-  --p-ink:            #231810;
-  --p-espresso:       #3D2415;
-  --p-espresso-deep:  #1C1108;
-  --p-espresso-soft:  #2A1A0E;
-  --p-sienna:         #8C4A2F;
-  --p-sienna-hover:   #9E5B38;
-  --p-amber:          #B87A3D;
-  --p-amber-light:    #C9924F;
-  --p-sage:           #5E7052;
-  --p-sage-light:     #7A9170;
-  --p-parchment:      #F0E6CF;
-  --p-cream:          #FAF5EA;
-  --p-mist:           #C8BCA5;
+  /* Color Primitives — Emerald Forest & Mountain Slope Palette */
+  --p-ink:            #191D1A;   /* Text utama, WCAG AA compliant */
+  --p-emerald-deep:   #1B4332;   /* Dark surface, header & footer gelap */
+  --p-emerald-soft:   #2D6A4F;   /* Primary Brand Accent — Hijau Merbabu */
+  --p-sage-bright:    #40916C;   /* Hover state & CTA secondary */
+  --p-sage-soft:      #52B788;   /* Light green accent */
+  --p-mint-light:     #D8F3DC;   /* Badge background & light highlight */
+  --p-amber-gold:     #D4A373;   /* Accent bintang & unggulan */
+  --p-bg-main:        #F1F3F0;   /* Background utama (warm grey-green) */
+  --p-surface-card:   #FFFFFF;   /* Card surface bersih */
+  --p-mist:           #D5DDD7;   /* Border & divider soft */
   --p-white:          #FFFFFF;
 
   /* Category Color Primitives */
-  --p-cat-kopi:       #6B3F2A;
-  --p-cat-kuliner:    #B85230;
-  --p-cat-kerajinan:  #7059A0;
-  --p-cat-pertanian:  #4A7C59;
+  --p-cat-kopi:       #5C3A21;
+  --p-cat-kuliner:    #C0521F;
+  --p-cat-kerajinan:  #6B5B95;
+  --p-cat-pertanian:  #2D6A4F;
   --p-cat-jasa:       #4A6080;
 
   /* Spacing Primitives (base 4px) */
@@ -47,12 +40,10 @@
   --p-sp-12:  3rem;      /* 48px */
   --p-sp-16:  4rem;      /* 64px */
   --p-sp-20:  5rem;      /* 80px */
-  --p-sp-24:  6rem;      /* 96px */
-  --p-sp-32:  8rem;      /* 128px */
 
   /* Radius Primitives */
-  --p-r-sm:   4px;
-  --p-r-md:   8px;
+  --p-r-sm:   6px;
+  --p-r-md:   10px;
   --p-r-lg:   16px;
   --p-r-xl:   24px;
   --p-r-full: 9999px;
@@ -67,38 +58,36 @@
   --p-text-3xl:  1.875rem;   /* 30px */
   --p-text-4xl:  2.25rem;    /* 36px */
   --p-text-5xl:  3rem;       /* 48px */
-  --p-text-6xl:  3.75rem;    /* 60px */
-  --p-text-7xl:  4.5rem;     /* 72px */
 }
 
 /* ─────────────────────────────────────────────────────────── */
-/* LAYER 2 — SEMANTICS (alias bermakna, gunakan di layout & komponen) */
+/* LAYER 2 — SEMANTICS */
 /* ─────────────────────────────────────────────────────────── */
 :root {
   /* ── Surface Colors */
-  --color-bg:           var(--p-parchment);
-  --color-bg-card:      var(--p-cream);
-  --color-bg-dark:      var(--p-espresso-deep);
-  --color-bg-dark-soft: var(--p-espresso-soft);
-  --color-bg-section-dark: var(--p-espresso);
+  --color-bg:           var(--p-bg-main);
+  --color-bg-card:      var(--p-surface-card);
+  --color-bg-dark:      var(--p-emerald-deep);
+  --color-bg-dark-soft: #23533E;
+  --color-bg-section-dark: var(--p-emerald-deep);
 
   /* ── Text Colors */
   --color-text:         var(--p-ink);
-  --color-text-muted:   #5C4A38;
-  --color-text-subtle:  #8C7A68;
-  --color-text-on-dark: var(--p-parchment);
-  --color-text-on-dark-muted: rgba(240, 230, 207, 0.65);
-  --color-text-on-dark-subtle: rgba(240, 230, 207, 0.40);
+  --color-text-muted:   #4A554D;
+  --color-text-subtle:  #708075;
+  --color-text-on-dark: #F1F8F3;
+  --color-text-on-dark-muted: rgba(241, 248, 243, 0.75);
+  --color-text-on-dark-subtle: rgba(241, 248, 243, 0.50);
 
   /* ── Brand/Accent */
-  --color-accent:       var(--p-sienna);
-  --color-accent-hover: var(--p-sienna-hover);
-  --color-secondary:    var(--p-amber);
-  --color-secondary-light: var(--p-amber-light);
+  --color-accent:       var(--p-emerald-soft);
+  --color-accent-hover: var(--p-sage-bright);
+  --color-secondary:    var(--p-sage-soft);
+  --color-secondary-light: var(--p-mint-light);
 
   /* ── Border */
-  --color-border:       rgba(35, 24, 16, 0.10);
-  --color-border-strong: rgba(35, 24, 16, 0.20);
+  --color-border:       rgba(25, 29, 26, 0.10);
+  --color-border-strong: rgba(25, 29, 26, 0.20);
   --color-border-mist:  var(--p-mist);
 
   /* ── Category */
@@ -113,19 +102,17 @@
   --font-ui:      var(--font-inter, 'Inter', system-ui, -apple-system, sans-serif);
 
   /* ── Spacing Semantic */
-  --space-section:    var(--p-sp-20);  /* 80px — jarak antar section */
-  --space-section-sm: var(--p-sp-12);  /* 48px — jarak section kecil */
-  --space-card:       var(--p-sp-6);   /* 24px — padding card */
-  --space-card-sm:    var(--p-sp-4);   /* 16px — padding card kecil */
-  --space-gap:        var(--p-sp-5);   /* 20px — gap antar elemen */
+  --space-section:    var(--p-sp-16);
+  --space-section-sm: var(--p-sp-10);
+  --space-card:       var(--p-sp-6);
+  --space-card-sm:    var(--p-sp-4);
+  --space-gap:        var(--p-sp-5);
   --px-container:     var(--p-sp-5);
   --max-w:            1280px;
-  --max-w-prose:      720px;
 
   /* ── Animation */
   --ease-out:    cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-swift:  cubic-bezier(0.19, 1, 0.22, 1);
   --dur-fast:    150ms;
   --dur-normal:  300ms;
   --dur-slow:    600ms;
@@ -138,59 +125,42 @@
   --z-top:     999;
 
   /* ── Shadows */
-  --shadow-sm: 0 1px 3px rgba(35, 24, 16, 0.08), 0 1px 2px rgba(35, 24, 16, 0.05);
-  --shadow-md: 0 4px 12px rgba(35, 24, 16, 0.10), 0 2px 6px rgba(35, 24, 16, 0.06);
-  --shadow-lg: 0 10px 30px rgba(35, 24, 16, 0.12), 0 4px 12px rgba(35, 24, 16, 0.07);
-  --shadow-xl: 0 20px 50px rgba(35, 24, 16, 0.16), 0 8px 20px rgba(35, 24, 16, 0.09);
+  --shadow-sm: 0 1px 3px rgba(27, 67, 50, 0.06), 0 1px 2px rgba(27, 67, 50, 0.04);
+  --shadow-md: 0 4px 12px rgba(27, 67, 50, 0.08), 0 2px 6px rgba(27, 67, 50, 0.05);
+  --shadow-lg: 0 10px 30px rgba(27, 67, 50, 0.10), 0 4px 12px rgba(27, 67, 50, 0.06);
+  --shadow-xl: 0 20px 50px rgba(27, 67, 50, 0.14), 0 8px 20px rgba(27, 67, 50, 0.08);
 
   /* ── Nav */
-  --nav-height: 60px;
+  --nav-height: 64px;
 }
 
-/* Responsive container padding */
 @media (min-width: 640px)  { :root { --px-container: var(--p-sp-8); } }
 @media (min-width: 1024px) { :root { --px-container: var(--p-sp-16); } }
-@media (min-width: 1280px) { :root { --px-container: var(--p-sp-20); } }
 
 /* ─────────────────────────────────────────────────────────── */
-/* LAYER 3 — COMPONENT TOKENS (dipakai di dalam komponen) */
+/* LAYER 3 — COMPONENT TOKENS */
 /* ─────────────────────────────────────────────────────────── */
 :root {
   /* Button */
-  --btn-primary-bg: linear-gradient(135deg, var(--p-sienna) 0%, var(--p-amber) 100%);
-  --btn-primary-color: var(--p-parchment);
-  --btn-outline-border: var(--p-sienna);
-  --btn-outline-color: var(--p-sienna);
+  --btn-primary-bg: linear-gradient(135deg, var(--p-emerald-soft) 0%, var(--p-sage-bright) 100%);
+  --btn-primary-color: #FFFFFF;
+  --btn-outline-border: var(--p-emerald-soft);
+  --btn-outline-color: var(--p-emerald-soft);
   --btn-radius: var(--p-r-full);
   --btn-pad: 0.75rem 1.5rem;
   --btn-pad-sm: 0.5rem 1rem;
-  --btn-font-size: var(--p-text-sm);
-  --btn-font-weight: 600;
-  --btn-letter-spacing: 0.02em;
 
   /* Card */
-  --card-bg: var(--p-cream);
+  --card-bg: var(--p-surface-card);
   --card-border: var(--color-border);
   --card-radius: var(--p-r-lg);
   --card-shadow: var(--shadow-sm);
   --card-shadow-hover: var(--shadow-lg);
-  --card-pad: var(--p-sp-6);
-
-  /* Badge / Chip */
-  --chip-radius: var(--p-r-full);
-  --chip-pad: 0.25rem 0.75rem;
-  --chip-font-size: var(--p-text-xs);
-  --chip-font-weight: 600;
-  --chip-letter-spacing: 0.05em;
 
   /* Nav */
-  --nav-scrolled-bg: rgba(250, 245, 234, 0.96);
-  --nav-dark-bg: rgba(28, 17, 8, 0.92);
+  --nav-scrolled-bg: rgba(248, 249, 250, 0.96);
+  --nav-dark-bg: rgba(27, 67, 50, 0.95);
   --nav-backdrop: blur(20px) saturate(1.6);
-
-  /* Map */
-  --map-border-radius: var(--p-r-lg);
-  --map-shadow: var(--shadow-xl);
 }
 
 /* ─────────────────────────────────────────────────────────── */
@@ -205,7 +175,6 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
 }
 
 body {
@@ -215,8 +184,6 @@ body {
   color: var(--color-text);
   background-color: var(--color-bg);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  /* Ruang bawah untuk bottom nav di mobile */
   padding-bottom: 64px;
 }
 
@@ -254,7 +221,6 @@ h1, h2, h3, h4, h5, h6 {
 /* LAYOUT UTILITIES */
 /* ─────────────────────────────────────────────────────────── */
 
-/* Container */
 .container {
   width: 100%;
   max-width: var(--max-w);
@@ -264,7 +230,6 @@ h1, h2, h3, h4, h5, h6 {
   padding-right: var(--px-container);
 }
 
-/* Section wrapper */
 .section {
   padding-top: var(--space-section);
   padding-bottom: var(--space-section);
@@ -281,7 +246,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .section--espresso {
-  background-color: var(--color-bg-section-dark);
+  background-color: var(--color-bg-dark-soft);
   color: var(--color-text-on-dark);
 }
 
@@ -291,15 +256,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .font-display { font-family: var(--font-display); }
 .font-ui      { font-family: var(--font-ui); }
-
-.text-xs    { font-size: var(--p-text-xs); }
-.text-sm    { font-size: var(--p-text-sm); }
-.text-base  { font-size: var(--p-text-base); }
-.text-lg    { font-size: var(--p-text-lg); }
-.text-xl    { font-size: var(--p-text-xl); }
-.text-2xl   { font-size: var(--p-text-2xl); }
-.text-3xl   { font-size: var(--p-text-3xl); }
-.text-4xl   { font-size: var(--p-text-4xl); }
 
 .section-label {
   font-family: var(--font-ui);
@@ -313,9 +269,9 @@ h1, h2, h3, h4, h5, h6 {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(var(--p-text-3xl), 5vw, var(--p-text-5xl));
+  font-size: clamp(var(--p-text-2xl), 4vw, var(--p-text-4xl));
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--color-text);
 }
@@ -336,9 +292,9 @@ h1, h2, h3, h4, h5, h6 {
   padding: var(--btn-pad);
   border-radius: var(--btn-radius);
   font-family: var(--font-ui);
-  font-size: var(--btn-font-size);
-  font-weight: var(--btn-font-weight);
-  letter-spacing: var(--btn-letter-spacing);
+  font-size: var(--p-text-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   transition: all var(--dur-normal) var(--ease-out);
@@ -352,33 +308,30 @@ h1, h2, h3, h4, h5, h6 {
   border-color: transparent;
 }
 .btn--primary:hover {
-  filter: brightness(1.08);
-  transform: translateY(-1px);
+  filter: brightness(1.1);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-}
-.btn--primary:active {
-  transform: translateY(0);
 }
 
 .btn--outline {
   background: transparent;
-  color: var(--btn-outline-color);
-  border-color: var(--btn-outline-border);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
 }
 .btn--outline:hover {
-  background: var(--p-sienna);
-  color: var(--p-parchment);
-  transform: translateY(-1px);
+  background: var(--color-accent);
+  color: #FFFFFF;
+  transform: translateY(-2px);
 }
 
 .btn--outline-light {
   background: transparent;
   color: var(--color-text-on-dark);
-  border-color: rgba(240, 230, 207, 0.40);
+  border-color: rgba(241, 248, 243, 0.40);
 }
 .btn--outline-light:hover {
-  background: rgba(240, 230, 207, 0.12);
-  border-color: rgba(240, 230, 207, 0.70);
+  background: rgba(241, 248, 243, 0.12);
+  border-color: rgba(241, 248, 243, 0.80);
 }
 
 .btn--ghost {
@@ -398,12 +351,12 @@ h1, h2, h3, h4, h5, h6 {
 
 .btn--wa {
   background: #25D366;
-  color: #fff;
+  color: #ffffff;
   border-color: transparent;
 }
 .btn--wa:hover {
   background: #1ebe5d;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
@@ -414,74 +367,43 @@ h1, h2, h3, h4, h5, h6 {
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--p-sp-1);
-  padding: var(--chip-pad);
-  border-radius: var(--chip-radius);
+  gap: 0.35rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--p-r-full);
   font-family: var(--font-ui);
-  font-size: var(--chip-font-size);
-  font-weight: var(--chip-font-weight);
-  letter-spacing: var(--chip-letter-spacing);
+  font-size: var(--p-text-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
-.badge--kopi       { background: rgba(107, 63, 42, 0.12); color: var(--p-cat-kopi); }
-.badge--kuliner    { background: rgba(184, 82, 48, 0.12); color: var(--p-cat-kuliner); }
-.badge--kerajinan  { background: rgba(112, 89, 160, 0.12); color: var(--p-cat-kerajinan); }
-.badge--pertanian  { background: rgba(74, 124, 89, 0.12); color: var(--p-cat-pertanian); }
+.badge--kopi       { background: rgba(92, 58, 33, 0.12); color: var(--p-cat-kopi); }
+.badge--kuliner    { background: rgba(192, 82, 31, 0.12); color: var(--p-cat-kuliner); }
+.badge--kerajinan  { background: rgba(107, 91, 149, 0.12); color: var(--p-cat-kerajinan); }
+.badge--pertanian  { background: rgba(45, 106, 79, 0.12); color: var(--p-cat-pertanian); }
 .badge--jasa       { background: rgba(74, 96, 128, 0.12); color: var(--p-cat-jasa); }
 
 /* ─────────────────────────────────────────────────────────── */
-/* CARD COMPONENT */
-/* ─────────────────────────────────────────────────────────── */
-
-.card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--card-radius);
-  box-shadow: var(--card-shadow);
-  overflow: hidden;
-  transition: box-shadow var(--dur-normal) var(--ease-out),
-              transform var(--dur-normal) var(--ease-out);
-}
-
-.card:hover {
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(-3px);
-}
-
-/* ─────────────────────────────────────────────────────────── */
-/* SCROLL REVEAL ANIMATION */
+/* SCROLL REVEAL & SKELETON */
 /* ─────────────────────────────────────────────────────────── */
 
 .reveal {
   opacity: 0;
   transform: translateY(24px);
-  transition:
-    opacity var(--dur-slow) var(--ease-swift),
-    transform var(--dur-slow) var(--ease-swift);
+  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
 }
-
 .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.reveal--delay-1 { transition-delay: 100ms; }
-.reveal--delay-2 { transition-delay: 200ms; }
-.reveal--delay-3 { transition-delay: 300ms; }
-.reveal--delay-4 { transition-delay: 400ms; }
-
-/* ─────────────────────────────────────────────────────────── */
-/* SKELETON LOADING */
-/* ─────────────────────────────────────────────────────────── */
-
 .skeleton {
   background: linear-gradient(
     90deg,
-    rgba(35, 24, 16, 0.06) 25%,
-    rgba(35, 24, 16, 0.10) 50%,
-    rgba(35, 24, 16, 0.06) 75%
+    rgba(27, 67, 50, 0.05) 25%,
+    rgba(27, 67, 50, 0.10) 50%,
+    rgba(27, 67, 50, 0.05) 75%
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 1.5s infinite;
@@ -493,92 +415,8 @@ h1, h2, h3, h4, h5, h6 {
   100% { background-position: -200% 0; }
 }
 
-/* ─────────────────────────────────────────────────────────── */
-/* FOCUS VISIBLE (Accessibility) */
-/* ─────────────────────────────────────────────────────────── */
-
 :focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: var(--p-r-sm);
-}
-
-/* ─────────────────────────────────────────────────────────── */
-/* SCROLLBAR CUSTOM (webkit) */
-/* ─────────────────────────────────────────────────────────── */
-
-::-webkit-scrollbar       { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb {
-  background: var(--p-mist);
-  border-radius: var(--p-r-full);
-  border: 2px solid var(--color-bg);
-}
-::-webkit-scrollbar-thumb:hover { background: var(--p-amber); }
-
-/* ─────────────────────────────────────────────────────────── */
-/* LEAFLET OVERRIDES (minimalis) */
-/* ─────────────────────────────────────────────────────────── */
-
-.leaflet-container {
-  font-family: var(--font-ui) !important;
-  border-radius: var(--map-border-radius);
-}
-
-.leaflet-popup-content-wrapper {
-  border-radius: var(--p-r-lg) !important;
-  box-shadow: var(--shadow-xl) !important;
-  border: 1px solid var(--color-border) !important;
-  background: var(--p-cream) !important;
-  padding: 0 !important;
-  overflow: hidden;
-}
-
-.leaflet-popup-content {
-  margin: 0 !important;
-  width: 260px !important;
-}
-
-.leaflet-popup-tip {
-  background: var(--p-cream) !important;
-}
-
-.leaflet-popup-close-button {
-  color: var(--color-text-muted) !important;
-  font-size: 18px !important;
-  padding: 8px !important;
-}
-
-/* ─────────────────────────────────────────────────────────── */
-/* UTILITY HELPERS */
-/* ─────────────────────────────────────────────────────────── */
-
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  padding: 0; margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-.truncate {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }

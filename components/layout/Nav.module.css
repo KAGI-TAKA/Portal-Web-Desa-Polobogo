@@ -1,4 +1,3 @@
-/* ── NAV WRAPPER ──────────────────────────────────────────── */
 .nav {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -12,7 +11,7 @@
   background-color: transparent;
   background-image: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.40) 0%,
+    rgba(0, 0, 0, 0.45) 0%,
     rgba(0, 0, 0, 0.00) 100%
   );
 }
@@ -22,14 +21,13 @@
   background-image: none;
   backdrop-filter: var(--nav-backdrop);
   -webkit-backdrop-filter: var(--nav-backdrop);
-  box-shadow: 0 1px 0 rgba(35, 24, 16, 0.08), 0 4px 20px rgba(35, 24, 16, 0.05);
+  box-shadow: 0 1px 0 rgba(25, 29, 26, 0.08), 0 4px 20px rgba(27, 67, 50, 0.06);
 }
 
 .hidden {
   transform: translateY(-100%);
 }
 
-/* ── INNER ─────────────────────────────────────────────────── */
 .inner {
   display: flex;
   align-items: center;
@@ -40,32 +38,32 @@
   padding: 0 var(--px-container);
 }
 
-/* ── LOGO ─────────────────────────────────────────────────── */
 .logo {
   font-family: var(--font-display);
-  font-size: var(--p-text-xl);
+  font-size: var(--p-text-lg);
   font-weight: 700;
   color: var(--color-text-on-dark);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   transition: opacity var(--dur-fast) var(--ease-out);
   text-decoration: none;
 }
-.logo:hover { opacity: 0.8; }
+.logo:hover { opacity: 0.9; }
 
-.logoIcon {
-  font-size: 1.2rem;
-  line-height: 1;
+.logoIconSvg {
+  color: var(--p-sage-soft);
+  flex-shrink: 0;
 }
 
-.logoDot { color: var(--color-accent); }
+.logoText {
+  white-space: nowrap;
+}
 
-/* Saat scrolled, logo ganti warna ke ink */
 .scrolled .logo { color: var(--color-text); }
+.scrolled .logoIconSvg { color: var(--color-accent); }
 
-/* ── DESKTOP LINKS ─────────────────────────────────────────── */
 .desktopLinks {
   display: none;
 }
@@ -78,7 +76,7 @@
 .desktopLinks ul {
   display: flex;
   align-items: center;
-  gap: var(--p-sp-8);
+  gap: var(--p-sp-6);
   list-style: none;
 }
 
@@ -86,7 +84,7 @@
   font-family: var(--font-ui);
   font-size: var(--p-text-sm);
   font-weight: 500;
-  color: rgba(240, 230, 207, 0.85);
+  color: rgba(241, 248, 243, 0.85);
   text-decoration: none;
   letter-spacing: 0.01em;
   position: relative;
@@ -99,7 +97,7 @@
   position: absolute;
   bottom: -2px; left: 0; right: 0;
   height: 2px;
-  background: var(--color-accent);
+  background: var(--p-sage-soft);
   border-radius: var(--p-r-full);
   transform: scaleX(0);
   transform-origin: left center;
@@ -114,12 +112,10 @@
 }
 .linkActive::after { transform: scaleX(1); }
 
-/* Scrolled state: link warna ink */
 .scrolled .link { color: var(--color-text-muted); }
 .scrolled .link:hover { color: var(--color-text); }
-.scrolled .linkActive { color: var(--color-text) !important; }
+.scrolled .linkActive { color: var(--color-accent) !important; }
 
-/* ── HAMBURGER ─────────────────────────────────────────────── */
 .hamburger {
   display: flex;
   flex-direction: column;
@@ -132,7 +128,7 @@
   border-radius: var(--p-r-md);
   transition: background var(--dur-fast);
 }
-.hamburger:hover { background: rgba(240, 230, 207, 0.10); }
+.hamburger:hover { background: rgba(241, 248, 243, 0.10); }
 
 @media (min-width: 768px) {
   .hamburger { display: none; }
@@ -155,12 +151,11 @@
 .barOpen2 { opacity: 0; transform: scaleX(0); }
 .barOpen3 { transform: translateY(-7px) rotate(-45deg); }
 
-/* ── MOBILE DRAWER ─────────────────────────────────────────── */
 .drawerOverlay {
   position: fixed;
   inset: 0;
   z-index: calc(var(--z-nav) - 1);
-  background: rgba(28, 17, 8, 0.60);
+  background: rgba(27, 67, 50, 0.60);
   backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
@@ -180,7 +175,7 @@
   display: flex;
   flex-direction: column;
   transform: translateX(100%);
-  transition: transform var(--dur-slow) var(--ease-swift);
+  transition: transform var(--dur-slow) var(--ease-spring);
   overflow-y: auto;
 }
 .drawerOpen {
@@ -192,15 +187,14 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--p-sp-5) var(--p-sp-6);
-  border-bottom: 1px solid rgba(240, 230, 207, 0.08);
+  border-bottom: 1px solid rgba(241, 248, 243, 0.10);
 }
 
 .drawerLogo {
   font-family: var(--font-display);
-  font-size: var(--p-text-xl);
+  font-size: var(--p-text-base);
   font-weight: 700;
   color: var(--color-text-on-dark);
-  letter-spacing: -0.02em;
 }
 
 .drawerClose {
@@ -208,43 +202,30 @@
   font-size: var(--p-text-lg);
   padding: var(--p-sp-2);
   border-radius: var(--p-r-md);
-  transition: background var(--dur-fast), color var(--dur-fast);
-}
-.drawerClose:hover {
-  background: rgba(240, 230, 207, 0.10);
-  color: var(--color-text-on-dark);
 }
 
 .drawerLinks {
   flex: 1;
   padding: var(--p-sp-4) 0;
-  list-style: none;
 }
 
 .drawerLink {
   display: block;
   padding: var(--p-sp-4) var(--p-sp-6);
-  font-family: var(--font-ui);
   font-size: var(--p-text-base);
   font-weight: 500;
   color: var(--color-text-on-dark-muted);
-  text-decoration: none;
-  transition: color var(--dur-fast), background var(--dur-fast);
   border-left: 3px solid transparent;
-}
-.drawerLink:hover {
-  color: var(--color-text-on-dark);
-  background: rgba(240, 230, 207, 0.05);
 }
 .drawerLinkActive {
   color: var(--color-text-on-dark) !important;
-  border-left-color: var(--color-accent);
-  background: rgba(140, 74, 47, 0.10);
+  border-left-color: var(--p-sage-soft);
+  background: rgba(82, 183, 136, 0.12);
 }
 
 .drawerFooter {
   padding: var(--p-sp-6);
-  border-top: 1px solid rgba(240, 230, 207, 0.08);
+  border-top: 1px solid rgba(241, 248, 243, 0.10);
   font-size: var(--p-text-xs);
   color: var(--color-text-on-dark-subtle);
   line-height: 1.8;

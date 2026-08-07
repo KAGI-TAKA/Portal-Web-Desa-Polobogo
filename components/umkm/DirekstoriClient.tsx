@@ -2,7 +2,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { Umkm, KategoriUmkm } from "@/types/umkm";
+import type { Umkm } from "@/types/umkm";
 import { KATEGORI_CONFIG, DUSUN_LIST } from "@/types/umkm";
 import UmkmCard from "@/components/umkm/UmkmCard";
 import styles from "./DirekstoriClient.module.css";
@@ -28,7 +28,6 @@ export default function DirekstoriClient({ umkmList }: Props) {
 
   const debouncedQuery = useDebounce(query, 300);
 
-  // Sync filter state ke URL (shareable links)
   useEffect(() => {
     const params = new URLSearchParams();
     if (debouncedQuery) params.set("q", debouncedQuery);
@@ -38,7 +37,6 @@ export default function DirekstoriClient({ umkmList }: Props) {
     router.replace(qs ? `?${qs}` : "/direktori", { scroll: false });
   }, [debouncedQuery, kategori, dusun, router]);
 
-  // Filter logic
   const filtered = umkmList.filter((u) => {
     const q = debouncedQuery.toLowerCase();
     const matchQ =
@@ -62,17 +60,17 @@ export default function DirekstoriClient({ umkmList }: Props) {
 
   return (
     <>
-      {/* ── Filter Panel ─────────────────────────────────── */}
+      {/* Filter Panel */}
       <div className={styles.filterPanel}>
-        {/* Search */}
+        {/* Search Input */}
         <div className={styles.searchWrap}>
-          <svg className={styles.searchIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <svg className={styles.searchIcon} width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
           </svg>
           <input
             id="umkm-search"
             type="search"
-            placeholder="Cari nama, dusun, atau produk…"
+            placeholder="Cari nama usaha, produk, atau dusun…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className={styles.searchInput}
@@ -92,9 +90,9 @@ export default function DirekstoriClient({ umkmList }: Props) {
           className={styles.select}
           aria-label="Filter kategori"
         >
-          <option value="">Semua Kategori</option>
+          <option value="">Semua Kategori Usaha</option>
           {Object.entries(KATEGORI_CONFIG).map(([key, val]) => (
-            <option key={key} value={key}>{val.ikon} {val.label}</option>
+            <option key={key} value={key}>{val.label}</option>
           ))}
         </select>
 
@@ -108,7 +106,7 @@ export default function DirekstoriClient({ umkmList }: Props) {
         >
           <option value="">Semua Dusun</option>
           {DUSUN_LIST.map((d) => (
-            <option key={d} value={d}>{d}</option>
+            <option key={d} value={d}>Dusun {d}</option>
           ))}
         </select>
 
@@ -120,15 +118,15 @@ export default function DirekstoriClient({ umkmList }: Props) {
         )}
       </div>
 
-      {/* ── Result count ─────────────────────────────────── */}
+      {/* Result count */}
       <p className={styles.resultCount}>
         {filtered.length === 0
-          ? "Tidak ada hasil"
-          : `${filtered.length} UMKM ditemukan`}
-        {hasFilter && ` untuk pencarian "${query || kategori || dusun}"`}
+          ? "Tidak ada hasil ditemukan"
+          : `Menampilkan ${filtered.length} UMKM`}
+        {hasFilter && ` untuk pencarian kriteria aktif`}
       </p>
 
-      {/* ── Grid ─────────────────────────────────────────── */}
+      {/* Grid */}
       {filtered.length > 0 ? (
         <div className={styles.grid}>
           {filtered.map((u) => (
@@ -138,22 +136,28 @@ export default function DirekstoriClient({ umkmList }: Props) {
       ) : (
         /* Empty state */
         <div className={styles.empty}>
-          <div className={styles.emptyIcon}>🔍</div>
-          <h3 className={styles.emptyTitle}>Tidak ditemukan</h3>
+          <div className={styles.emptyIconSvg}>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+          </div>
+          <h3 className={styles.emptyTitle}>Usaha Tidak Ditemukan</h3>
           <p className={styles.emptyDesc}>
-            Coba ubah kata kunci atau pilih filter yang berbeda.
+            Coba gunakan kata kunci lain atau setel ulang filter pencarian Anda.
           </p>
           <button onClick={resetFilters} className="btn btn--primary">
-            Tampilkan Semua UMKM
+            Tampilkan Semua Usaha
           </button>
         </div>
       )}
 
-      {/* ── CTA Daftarkan ────────────────────────────────── */}
+      {/* CTA Banner */}
       <div className={styles.ctaBanner}>
         <div className={styles.ctaText}>
           <p className={styles.ctaTitle}>Punya usaha di Desa Polobogo?</p>
-          <p className={styles.ctaDesc}>Daftarkan UMKM Anda dan dapatkan visibilitas lebih luas.</p>
+          <p className={styles.ctaDesc}>Daftarkan UMKM Anda dan dapatkan visibilitas lebih luas secara gratis.</p>
         </div>
         <a
           href="https://wa.me/6283842082976?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20ke%20Portal%20Polobogo."
