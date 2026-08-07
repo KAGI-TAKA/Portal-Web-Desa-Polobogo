@@ -8,25 +8,6 @@ import type { Umkm, KategoriUmkm } from "@/types/umkm";
 const FALLBACK_DATA: Umkm[] = [
   {
     id: "umkm-001",
-    nama: "Agrowisata Lemon & Tani Kuncen",
-    kategori: "pertanian",
-    dusun: "Polobogo",
-    pemilik: "Kelompok Tani Makmur Kuncen",
-    tagline: "Agrowisata unggulan Desa Polobogo: kebun lemon California 20 Ha, view Rawa Pening & Gunung Ungaran, fasilitas lengkap.",
-    cerita:
-      "Berdiri sejak 2019 dan dikelola oleh Kelompok Tani Makmur Kuncen, Agrowisata Kuncen adalah destinasi wisata alam dan edukasi pertanian di Dusun Polobogo. Berlahan seluas 20 hektar di ketinggian 700 mdpl, agrowisata ini menawarkan pengalaman unik: panorama Rawa Pening, siluet Kota Salatiga, dan megahnya Gunung Ungaran. Fasilitas tersedia: gazebo, restoran olahan lemon, embung, area outbound, dan camping overnight.",
-    jam_buka: "08:00",
-    jam_tutup: "16:00",
-    hari: "Sabtu – Minggu",
-    lat: -7.3508,
-    lng: 110.4552,
-    kontak_wa: "6285511223344",
-    foto_url: "/images/kuncen-main.jpg",
-    aktif: true,
-    gmaps_url: "",
-  },
-  {
-    id: "umkm-002",
     nama: "Kopi Djimpit Kebonpete",
     kategori: "kopi",
     dusun: "Kebonpete",
@@ -47,7 +28,7 @@ const FALLBACK_DATA: Umkm[] = [
 ];
 
 /**
- * Validasi URL foto. Jika kosong, mengandung placeholder (seperti "https://..."),
+ * Validasi URL foto. Jika kosong, mengandung placeholder,
  * atau bukan URL/path valid, berikan fallback gambar default yang aman.
  */
 function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-main.jpg"): string {
@@ -63,10 +44,8 @@ function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-m
   ) {
     return defaultFallback;
   }
-  // Jika diawali /
   if (trimmed.startsWith("/")) return trimmed;
   
-  // Jika URL http/https
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
     try {
       const parsed = new URL(trimmed);
@@ -85,18 +64,13 @@ function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-m
  * Parse satu baris CSV menjadi objek Umkm.
  */
 function parseRow(values: string[]): Umkm | null {
-  // Skip baris header atau baris kosong
   if (!values[0] || values[0].toLowerCase().trim() === "id") return null;
 
   const aktif = values[14]?.toLowerCase().trim();
-  
-  // Skip baris yang aktif = FALSE
   if (aktif === "false" || aktif === "0" || aktif === "tidak") return null;
 
   const lat = parseFloat(values[10]);
   const lng = parseFloat(values[11]);
-
-  // Skip baris dengan koordinat tidak valid
   if (isNaN(lat) || isNaN(lng)) return null;
 
   const fotoRaw = values[13]?.trim();
@@ -165,14 +139,13 @@ function parseCsv(csv: string): Umkm[] {
 export async function getUmkmData(): Promise<Umkm[]> {
   const csvUrl = process.env.GOOGLE_SHEETS_CSV_URL;
 
-  // Development fallback: jika URL belum dikonfigurasi
   if (!csvUrl || csvUrl.includes("YOUR_SHEET_ID") || !csvUrl.startsWith("http")) {
     return FALLBACK_DATA;
   }
 
   try {
     const res = await fetch(csvUrl, {
-      next: { revalidate: 300 }, // ISR: revalidate setiap 5 menit
+      next: { revalidate: 300 },
     });
 
     if (!res.ok) {
