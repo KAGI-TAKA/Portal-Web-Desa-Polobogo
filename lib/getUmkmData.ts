@@ -5,7 +5,6 @@
 import type { Umkm, KategoriUmkm } from "@/types/umkm";
 
 // Fallback data untuk development jika Google Sheets belum dikonfigurasi
-// Data ini adalah UMKM asli Desa Polobogo hasil survei KKN GIAT 16 UNNES 2026
 const FALLBACK_DATA: Umkm[] = [
   {
     id: "umkm-001",
@@ -48,16 +47,48 @@ const FALLBACK_DATA: Umkm[] = [
 ];
 
 /**
+ * Validasi URL foto. Jika kosong, mengandung placeholder (seperti "https://..."),
+ * atau bukan URL/path valid, berikan fallback gambar default yang aman.
+ */
+function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-main.jpg"): string {
+  if (!url) return defaultFallback;
+  const trimmed = url.trim();
+  if (
+    !trimmed ||
+    trimmed.includes("...") ||
+    trimmed.includes("URL foto") ||
+    trimmed.includes("example.com") ||
+    trimmed === "https://" ||
+    trimmed === "http://"
+  ) {
+    return defaultFallback;
+  }
+  // Jika diawali /
+  if (trimmed.startsWith("/")) return trimmed;
+  
+  // Jika URL http/https
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.hostname.includes("...") || parsed.hostname.includes(" ")) {
+        return defaultFallback;
+      }
+      return trimmed;
+    } catch {
+      return defaultFallback;
+    }
+  }
+  return defaultFallback;
+}
+
+/**
  * Parse satu baris CSV menjadi objek Umkm.
- * Urutan kolom harus sesuai dengan Google Sheets:
- * id | nama | kategori | dusun | pemilik | tagline | cerita |
- * jam_buka | jam_tutup | hari | lat | lng | kontak_wa | foto_url | aktif | gmaps_url
  */
 function parseRow(values: string[]): Umkm | null {
   // Skip baris header atau baris kosong
-  if (!values[0] || values[0].toLowerCase() === "id") return null;
+  if (!values[0] || values[0].toLowerCase().trim() === "id") return null;
 
-  const aktif = values[14]?.toLowerCase();
+  const aktif = values[14]?.toLowerCase().trim();
   
   // Skip baris yang aktif = FALSE
   if (aktif === "false" || aktif === "0" || aktif === "tidak") return null;
@@ -68,11 +99,13 @@ function parseRow(values: string[]): Umkm | null {
   // Skip baris dengan koordinat tidak valid
   if (isNaN(lat) || isNaN(lng)) return null;
 
+  const fotoRaw = values[13]?.trim();
+
   return {
     id: values[0]?.trim() || "",
-    nama: values[1]?.trim() || "",
+    nama: values[1]?.trim() || "UMKM Polobogo",
     kategori: (values[2]?.trim().toLowerCase() || "jasa") as KategoriUmkm,
-    dusun: values[3]?.trim() || "",
+    dusun: values[3]?.trim() || "Polobogo",
     pemilik: values[4]?.trim() || "",
     tagline: values[5]?.trim() || "",
     cerita: values[6]?.trim() || "",
@@ -81,8 +114,8 @@ function parseRow(values: string[]): Umkm | null {
     hari: values[9]?.trim() || "",
     lat,
     lng,
-    kontak_wa: values[12]?.trim() || "",
-    foto_url: values[13]?.trim() || "",
+    kontak_wa: values[12]?.trim().replace(/\D/g, "") || "",
+    foto_url: sanitizeFotoUrl(fotoRaw),
     aktif: true,
     gmaps_url: values[15]?.trim() || undefined,
   };
@@ -90,7 +123,6 @@ function parseRow(values: string[]): Umkm | null {
 
 /**
  * Parse CSV string menjadi array of Umkm.
- * Menangani quoted fields yang mengandung koma atau newline.
  */
 function parseCsv(csv: string): Umkm[] {
   const rows: string[][] = [];
@@ -99,7 +131,6 @@ function parseCsv(csv: string): Umkm[] {
   for (const line of lines) {
     if (!line.trim()) continue;
 
-    // Simple CSV parse: split by comma, handle quoted fields
     const values: string[] = [];
     let current = "";
     let inQuotes = false;
@@ -130,19 +161,12 @@ function parseCsv(csv: string): Umkm[] {
 
 /**
  * Main function: fetch data UMKM dari Google Sheets CSV.
- * Gunakan ini di semua Server Components dengan ISR revalidate.
- *
- * Contoh penggunaan:
- * const umkmList = await getUmkmData();
  */
 export async function getUmkmData(): Promise<Umkm[]> {
   const csvUrl = process.env.GOOGLE_SHEETS_CSV_URL;
 
   // Development fallback: jika URL belum dikonfigurasi
-  if (!csvUrl || csvUrl.includes("YOUR_SHEET_ID")) {
-    console.warn(
-      "[getUmkmData] GOOGLE_SHEETS_CSV_URL belum dikonfigurasi. Menggunakan data fallback."
-    );
+  if (!csvUrl || csvUrl.includes("YOUR_SHEET_ID") || !csvUrl.startsWith("http")) {
     return FALLBACK_DATA;
   }
 
@@ -171,17 +195,11 @@ export async function getUmkmData(): Promise<Umkm[]> {
   }
 }
 
-/**
- * Helper: cari UMKM berdasarkan ID
- */
 export async function getUmkmById(id: string): Promise<Umkm | undefined> {
   const data = await getUmkmData();
   return data.find((u) => u.id === id);
 }
 
-/**
- * Helper: ambil UMKM yang aktif dan ditandai unggulan (3 pertama)
- */
 export async function getUmkmUnggulan(limit = 3): Promise<Umkm[]> {
   const data = await getUmkmData();
   return data.slice(0, limit);

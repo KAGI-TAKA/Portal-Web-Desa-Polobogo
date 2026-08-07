@@ -1,40 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Umkm } from "@/types/umkm";
-import { KATEGORI_CONFIG } from "@/types/umkm";
+import { getKategoriInfo } from "@/types/umkm";
 import styles from "./HighlightSection.module.css";
 
 type Props = { umkmList: Umkm[] };
-
-function UmkmMiniCard({ umkm }: { umkm: Umkm }) {
-  const kategori = KATEGORI_CONFIG[umkm.kategori];
-  return (
-    <article className={styles.miniCard}>
-      <div className={styles.miniImage}>
-        <Image
-          src={umkm.foto_url}
-          alt={`Foto ${umkm.nama}`}
-          fill
-          sizes="120px"
-          className={styles.miniImg}
-        />
-      </div>
-      <div className={styles.miniBody}>
-        <span className={`badge badge--${umkm.kategori} ${styles.miniBadge}`}>
-          {kategori.ikon} {kategori.label}
-        </span>
-        <h4 className={styles.miniNama}>{umkm.nama}</h4>
-        <p className={styles.miniTagline}>{umkm.tagline}</p>
-        <p className={styles.miniMeta}>📍 {umkm.dusun} · {umkm.hari}</p>
-      </div>
-    </article>
-  );
-}
 
 export default function HighlightSection({ umkmList }: Props) {
   // Kuncen (pertanian/agrowisata) diutamakan sebagai featured — kontribusi ekonomi terbesar
   const kuncen = umkmList.find((u) => u.id === "umkm-001") || umkmList[0];
   const others  = umkmList.filter((u) => u.id !== kuncen?.id);
+
+  const kuncenKat = kuncen ? getKategoriInfo(kuncen.kategori) : getKategoriInfo("pertanian");
 
   return (
     <section className={`section ${styles.section}`}>
@@ -60,7 +37,7 @@ export default function HighlightSection({ umkmList }: Props) {
             <article className={`${styles.bentoFeatured} reveal`}>
               <div className={styles.featuredImage}>
                 <Image
-                  src={kuncen.foto_url}
+                  src={kuncen.foto_url || "/images/kuncen-main.jpg"}
                   alt={`Foto ${kuncen.nama}`}
                   fill
                   sizes="(max-width: 768px) 100vw, 55vw"
@@ -74,7 +51,7 @@ export default function HighlightSection({ umkmList }: Props) {
 
                 {/* Badge kategori */}
                 <span className={`badge badge--${kuncen.kategori} ${styles.featuredBadge}`}>
-                  {KATEGORI_CONFIG[kuncen.kategori].ikon} {KATEGORI_CONFIG[kuncen.kategori].label}
+                  {kuncenKat.ikon} {kuncenKat.label}
                 </span>
 
                 {/* Content overlay */}
@@ -106,40 +83,43 @@ export default function HighlightSection({ umkmList }: Props) {
           <div className={styles.bentoRight}>
 
             {/* Card UMKM lainnya (Kopi Djimpit) */}
-            {others.slice(0, 1).map((u, i) => (
-              <article key={u.id} className={`${styles.secondCard} reveal reveal--delay-${i + 1}`}>
-                <div className={styles.secondImage}>
-                  <Image
-                    src={u.foto_url}
-                    alt={`Foto ${u.nama}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 40vw"
-                    quality={80}
-                    className={styles.featuredImg}
-                  />
-                  <div className={styles.featuredOverlay} />
-                  <span className={`badge badge--${u.kategori} ${styles.featuredBadge}`}>
-                    {KATEGORI_CONFIG[u.kategori].ikon} {KATEGORI_CONFIG[u.kategori].label}
-                  </span>
-                  <div className={`${styles.featuredContent} ${styles.secondContent}`}>
-                    <p className={styles.featuredDusun}>📍 {u.dusun}</p>
-                    <h3 className={`${styles.featuredNama} ${styles.secondNama}`}>{u.nama}</h3>
-                    <p className={styles.featuredTagline}>{u.tagline}</p>
-                    {u.kontak_wa && (
-                      <a
-                        href={`https://wa.me/${u.kontak_wa}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn--wa btn--sm"
-                        style={{marginTop: "8px", width: "fit-content"}}
-                      >
-                        WhatsApp
-                      </a>
-                    )}
+            {others.slice(0, 1).map((u, i) => {
+              const uKat = getKategoriInfo(u.kategori);
+              return (
+                <article key={u.id} className={`${styles.secondCard} reveal reveal--delay-${i + 1}`}>
+                  <div className={styles.secondImage}>
+                    <Image
+                      src={u.foto_url || "/images/kopi-djimpit-main.jpg"}
+                      alt={`Foto ${u.nama}`}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 40vw"
+                      quality={80}
+                      className={styles.featuredImg}
+                    />
+                    <div className={styles.featuredOverlay} />
+                    <span className={`badge badge--${u.kategori} ${styles.featuredBadge}`}>
+                      {uKat.ikon} {uKat.label}
+                    </span>
+                    <div className={`${styles.featuredContent} ${styles.secondContent}`}>
+                      <p className={styles.featuredDusun}>📍 {u.dusun}</p>
+                      <h3 className={`${styles.featuredNama} ${styles.secondNama}`}>{u.nama}</h3>
+                      <p className={styles.featuredTagline}>{u.tagline}</p>
+                      {u.kontak_wa && (
+                        <a
+                          href={`https://wa.me/${u.kontak_wa}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn--wa btn--sm"
+                          style={{ marginTop: "8px", width: "fit-content" }}
+                        >
+                          WhatsApp
+                        </a>
+                      )}
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
 
             {/* Daftarkan CTA Card */}
             <article className={`${styles.ctaCard} reveal reveal--delay-2`}>

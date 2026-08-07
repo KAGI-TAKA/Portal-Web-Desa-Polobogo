@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { Umkm } from "@/types/umkm";
-import { KATEGORI_CONFIG } from "@/types/umkm";
+import { getKategoriInfo } from "@/types/umkm";
 import styles from "./MapClient.module.css";
 
 type Props = {
@@ -42,7 +42,7 @@ export default function MapClient({ umkmList }: Props) {
     umkmList.forEach((u) => {
       if (!u.lat || !u.lng) return;
 
-      const kategori = KATEGORI_CONFIG[u.kategori] || KATEGORI_CONFIG.jasa;
+      const kategori = getKategoriInfo(u.kategori);
 
       // Custom HTML Marker Icon
       const customIcon = L.divIcon({

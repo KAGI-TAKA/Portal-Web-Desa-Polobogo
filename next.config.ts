@@ -2,21 +2,27 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    qualities: [75, 80, 85],
     remotePatterns: [
       {
-        // Google Drive images
         protocol: "https",
         hostname: "drive.google.com",
       },
       {
-        // Unsplash (placeholder sementara)
         protocol: "https",
         hostname: "images.unsplash.com",
       },
       {
-        // Lh3 Google user content (Google Photos, Drive thumbnail)
         protocol: "https",
         hostname: "lh3.googleusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.googleusercontent.com",
+      },
+      {
+        protocol: "https",
+        hostname: "*.githubusercontent.com",
       },
     ],
   },

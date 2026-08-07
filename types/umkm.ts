@@ -22,7 +22,7 @@ export type Umkm = {
   gmaps_url?: string;     // Short link Google Maps (opsional)
 };
 
-// Metadata portal (diambil dari baris pertama sheet atau hardcoded)
+// Metadata portal
 export type PortalMeta = {
   total_umkm: number;
   total_dusun: number;
@@ -41,6 +41,14 @@ export const KATEGORI_CONFIG: Record<
   pertanian:  { label: "Pertanian & Peternakan", warna: "#4A7C59", ikon: "🌾" },
   jasa:       { label: "Jasa & Lainnya",         warna: "#5B6E8C", ikon: "🔧" },
 };
+
+/**
+ * Safe helper to get category config with fallback for unknown categories or typos
+ */
+export function getKategoriInfo(kategori?: string) {
+  const key = (kategori?.toLowerCase().trim() || "jasa") as KategoriUmkm;
+  return KATEGORI_CONFIG[key] || KATEGORI_CONFIG.jasa;
+}
 
 export const DUSUN_LIST = [
   "Polobogo", "Metes/Gompyong", "Sodong", "Clowok",

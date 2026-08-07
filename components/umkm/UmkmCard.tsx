@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { Umkm } from "@/types/umkm";
-import { KATEGORI_CONFIG } from "@/types/umkm";
+import { getKategoriInfo } from "@/types/umkm";
 import styles from "./UmkmCard.module.css";
 
 type Props = {
@@ -10,7 +10,7 @@ type Props = {
 };
 
 export default function UmkmCard({ umkm, variant = "default" }: Props) {
-  const kategori = KATEGORI_CONFIG[umkm.kategori];
+  const kategori = getKategoriInfo(umkm.kategori);
   const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20tertarik%20dengan%20produk%20Anda.`;
 
   return (
