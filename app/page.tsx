@@ -1,69 +1,40 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from "next";
+import { getUmkmData } from "@/lib/getUmkmData";
+import HeroSection from "@/components/sections/HeroSection";
+import StatsSection from "@/components/sections/StatsSection";
+import HighlightSection from "@/components/sections/HighlightSection";
+import AboutSnippet from "@/components/sections/AboutSnippet";
+import ScrollRevealWrapper from "@/components/ui/ScrollRevealWrapper";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Portal UMKM Desa Polobogo — Lereng Gunung Merbabu",
+  description:
+    "Portal resmi UMKM Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Direktori usaha lokal, peta UMKM, dan informasi desa di lereng Gunung Merbabu.",
+};
+
+// ISR: revalidate setiap 5 menit (sinkron dengan getUmkmData)
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const umkmList = await getUmkmData();
+
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* Hero — full viewport, no reveal needed */}
+      <HeroSection />
+
+      {/* Stats — dark section, counters animate on scroll */}
+      <StatsSection totalUmkm={umkmList.length} />
+
+      {/* UMKM Highlight — bento grid */}
+      <ScrollRevealWrapper>
+        <HighlightSection umkmList={umkmList} />
+      </ScrollRevealWrapper>
+
+      {/* About Desa Polobogo */}
+      <ScrollRevealWrapper>
+        <AboutSnippet />
+      </ScrollRevealWrapper>
+    </>
   );
 }

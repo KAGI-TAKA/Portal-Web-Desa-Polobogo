@@ -1,0 +1,103 @@
+.section {
+  background: var(--color-bg-card);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--p-sp-12);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--p-sp-16);
+  }
+}
+
+/* ── TEXT COLUMN ────────────────────────────────────────── */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-sp-4);
+}
+
+.desc {
+  font-size: var(--p-text-base);
+  color: var(--color-text-muted);
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: var(--p-sp-3);
+  flex-wrap: wrap;
+  margin-top: var(--p-sp-4);
+}
+
+/* ── IMAGE COLUMN ───────────────────────────────────────── */
+.images {
+  position: relative;
+}
+
+.imgMain {
+  position: relative;
+  border-radius: var(--p-r-xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  box-shadow: var(--shadow-xl);
+}
+
+.img {
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.images:hover .img {
+  transform: scale(1.03);
+}
+
+/* Badge mdpl */
+.badge {
+  position: absolute;
+  bottom: var(--p-sp-6);
+  left: calc(-1 * var(--p-sp-6));
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--p-r-lg);
+  padding: var(--p-sp-4) var(--p-sp-5);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+}
+
+@media (max-width: 768px) {
+  .badge { left: var(--p-sp-4); }
+}
+
+.badgeNum {
+  font-family: var(--font-display);
+  font-size: var(--p-text-3xl);
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.badgeLabel {
+  font-family: var(--font-ui);
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.badgeSub {
+  font-size: var(--p-text-xs);
+  color: var(--color-text-subtle);
+  margin-top: 2px;
+}
