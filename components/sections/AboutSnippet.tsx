@@ -11,17 +11,17 @@ export default function AboutSnippet() {
           <div className={`${styles.text} reveal`}>
             <p className="section-label">Mengenal Polobogo</p>
             <h2 className="section-title">
-              Desa di Lereng<br />Gunung Merbabu
+              Desa Asri di Lereng<br />Gunung Merbabu
             </h2>
             <p className={styles.desc}>
               Desa Polobogo terletak di Kecamatan Getasan, Kabupaten Semarang,
-              pada ketinggian sekitar 1.200 meter di atas permukaan laut.
+              pada ketinggian sekitar 700 meter di atas permukaan laut.
               Dengan udara sejuk dan tanah vulkanis yang subur, desa ini
-              menjadi rumah bagi petani kopi arabika dan berbagai UMKM lokal.
+              menjadi rumah bagi petani kopi arabika, kebun lemon, durian lokal, peternakan sapi perah, dan UMKM warga.
             </p>
             <p className={styles.desc}>
               Potensi agrowisata dan produk khas desa terus berkembang,
-              didukung oleh komunitas yang kuat dan semangat wirausaha warga.
+              didukung oleh komunitas warga yang kuat dan semangat wirausaha lokal.
             </p>
             <div className={styles.actions}>
               <Link href="/desa" className="btn btn--primary">
@@ -46,7 +46,7 @@ export default function AboutSnippet() {
             </div>
             {/* Overlapping badge */}
             <div className={styles.badge}>
-              <span className={styles.badgeNum}>1.200</span>
+              <span className={styles.badgeNum}>±700</span>
               <span className={styles.badgeLabel}>mdpl</span>
               <span className={styles.badgeSub}>Lereng Merbabu</span>
             </div>

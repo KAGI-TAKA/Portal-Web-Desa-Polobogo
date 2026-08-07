@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 
 export default function ScrollRevealWrapper({
   children,
-  className,
+  className = "reveal",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -12,6 +12,16 @@ export default function ScrollRevealWrapper({
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    // Direct fallback if IntersectionObserver is missing
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("is-visible");
+      el.querySelectorAll(".reveal").forEach((r) => r.classList.add("is-visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -21,17 +31,24 @@ export default function ScrollRevealWrapper({
           }
         });
       },
-      { threshold: 0.10, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.01, rootMargin: "60px 0px 60px 0px" }
     );
 
-    const el = ref.current;
-    if (el) {
-      // Observe both the wrapper itself and all .reveal children
-      if (el.classList.contains("reveal")) observer.observe(el);
-      el.querySelectorAll(".reveal").forEach((r) => observer.observe(r));
-    }
+    if (el.classList.contains("reveal")) observer.observe(el);
+    el.querySelectorAll(".reveal").forEach((r) => observer.observe(r));
 
-    return () => observer.disconnect();
+    // Safety timer: after 600ms, force visibility so content is NEVER hidden
+    const timer = setTimeout(() => {
+      if (el) {
+        el.classList.add("is-visible");
+        el.querySelectorAll(".reveal").forEach((r) => r.classList.add("is-visible"));
+      }
+    }, 600);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(timer);
+    };
   }, []);
 
   return (
