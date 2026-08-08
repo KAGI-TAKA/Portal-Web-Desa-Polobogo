@@ -1,6 +1,17 @@
+"use client";
+
+import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./HeroSection.module.css";
+
+const EASE_OUT = [0.25, 0.1, 0.25, 1] as const;
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 28 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.55, ease: EASE_OUT, delay },
+});
 
 export default function HeroSection() {
   return (
@@ -23,25 +34,25 @@ export default function HeroSection() {
       {/* Content */}
       <div className={`container ${styles.content}`}>
         {/* Eyebrow */}
-        <p className={styles.eyebrow}>
+        <motion.p className={styles.eyebrow} {...fadeUp(0.10)}>
           <span className={styles.eyebrowDot} />
           Desa Polobogo · Getasan · Semarang
-        </p>
+        </motion.p>
 
         {/* Headline */}
-        <h1 className={styles.headline}>
+        <motion.h1 className={styles.headline} {...fadeUp(0.22)}>
           Potensi Ekonomi <br />
           <em className={styles.headlineAccent}>Desa Polobogo</em>
-        </h1>
+        </motion.h1>
 
-        {/* Subheadline netral untuk semua kategori usaha */}
-        <p className={styles.sub}>
+        {/* Subheadline */}
+        <motion.p className={styles.sub} {...fadeUp(0.34)}>
           Dari agrowisata unggulan, kuliner khas, kerajinan warga, hingga produk pertanian —
           jelajahi seluruh katalog usaha lokal di lereng Gunung Merbabu.
-        </p>
+        </motion.p>
 
         {/* CTAs */}
-        <div className={styles.ctas}>
+        <motion.div className={styles.ctas} {...fadeUp(0.46)}>
           <Link href="/peta" className="btn btn--primary">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
@@ -53,10 +64,10 @@ export default function HeroSection() {
           <Link href="/direktori" className="btn btn--outline-light">
             Lihat Katalog Direktori
           </Link>
-        </div>
+        </motion.div>
 
         {/* Meta strip */}
-        <div className={styles.metaStrip}>
+        <motion.div className={styles.metaStrip} {...fadeUp(0.56)}>
           <div className={styles.metaItem}>
             <span className={styles.metaNum}>9</span>
             <span className={styles.metaLabel}>Dusun Wilayah</span>
@@ -68,10 +79,10 @@ export default function HeroSection() {
           </div>
           <div className={styles.metaDivider} aria-hidden="true" />
           <div className={styles.metaItem}>
-            <span className={styles.metaNum}>1.200+</span>
+            <span className={styles.metaNum}>±700</span>
             <span className={styles.metaLabel}>mdpl Ketinggian</span>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}

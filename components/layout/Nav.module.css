@@ -157,13 +157,7 @@
   z-index: calc(var(--z-nav) - 1);
   background: rgba(27, 67, 50, 0.60);
   backdrop-filter: blur(4px);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur-normal) var(--ease-out);
-}
-.drawerOverlayOpen {
-  opacity: 1;
-  pointer-events: auto;
+  -webkit-backdrop-filter: blur(4px);
 }
 
 .drawer {
@@ -174,12 +168,7 @@
   background: var(--color-bg-dark);
   display: flex;
   flex-direction: column;
-  transform: translateX(100%);
-  transition: transform var(--dur-slow) var(--ease-spring);
   overflow-y: auto;
-}
-.drawerOpen {
-  transform: translateX(0);
 }
 
 .drawerHeader {

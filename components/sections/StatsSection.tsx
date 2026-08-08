@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 import styles from "./StatsSection.module.css";
 
 type Stat = {
@@ -51,17 +52,24 @@ function useCounter(target: number, duration = 1200) {
   return { count, ref };
 }
 
-function StatItem({ stat }: { stat: Stat }) {
+function StatItem({ stat, index }: { stat: Stat; index: number }) {
   const { count, ref } = useCounter(stat.value);
 
   return (
-    <div ref={ref} className={styles.stat}>
+    <motion.div
+      ref={ref}
+      className={styles.stat}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1], delay: index * 0.1 }}
+    >
       <div className={styles.statNum}>
         {count}{stat.suffix || ""}
       </div>
       <div className={styles.statLabel}>{stat.label}</div>
       <p className={styles.statDesc}>{stat.desc}</p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -83,10 +91,10 @@ export default function StatsSection({ totalUmkm }: Props) {
       desc: "Kopi, kuliner, kerajinan, pertanian, dan jasa lokal",
     },
     {
-      value: 1200,
-      suffix: "+",
-      label: "Meter di atas Laut",
-      desc: "Ketinggian Desa Polobogo di lereng Gunung Merbabu",
+      value: 700,
+      suffix: " mdpl",
+      label: "Ketinggian Rata-rata",
+      desc: "Desa Polobogo di lereng Gunung Merbabu, udara sejuk sepanjang tahun",
     },
   ];
 
@@ -98,8 +106,8 @@ export default function StatsSection({ totalUmkm }: Props) {
 
         {/* Stats grid */}
         <div className={styles.grid}>
-          {STATS.map((stat) => (
-            <StatItem key={stat.label} stat={stat} />
+          {STATS.map((stat, i) => (
+            <StatItem key={stat.label} stat={stat} index={i} />
           ))}
         </div>
       </div>

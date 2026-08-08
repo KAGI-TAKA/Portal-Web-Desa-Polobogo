@@ -3,6 +3,7 @@
 // ISR: data di-cache dan di-revalidate setiap 5 menit (300 detik)
 
 import type { Umkm, KategoriUmkm } from "@/types/umkm";
+import { normalizeKategori } from "@/types/umkm";
 
 // Fallback data untuk development jika Google Sheets belum dikonfigurasi
 const FALLBACK_DATA: Umkm[] = [
@@ -159,7 +160,7 @@ function parseRow(values: string[], colMap: ColumnIndexMap): Umkm | null {
   return {
     id: idVal,
     nama: values[colMap.nama]?.trim() || "UMKM Polobogo",
-    kategori: (values[colMap.kategori]?.trim().toLowerCase() || "jasa") as KategoriUmkm,
+    kategori: normalizeKategori(values[colMap.kategori]) as KategoriUmkm,
     dusun: values[colMap.dusun]?.trim() || "Polobogo",
     pemilik: values[colMap.pemilik]?.trim() || "",
     tagline: values[colMap.tagline]?.trim() || "",

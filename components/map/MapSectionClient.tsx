@@ -2,26 +2,11 @@
 
 import dynamic from "next/dynamic";
 import type { Umkm } from "@/types/umkm";
+import MapLoadingSpinner from "@/components/map/MapLoadingSpinner";
 
 const MapClient = dynamic(() => import("@/components/map/MapClient"), {
   ssr: false,
-  loading: () => (
-    <div
-      className="skeleton"
-      style={{
-        width: "100%",
-        height: "600px",
-        borderRadius: "16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "var(--color-text-subtle)",
-        fontSize: "14px",
-      }}
-    >
-      Memuat peta interaktif…
-    </div>
-  ),
+  loading: () => <MapLoadingSpinner />,
 });
 
 export default function MapSectionClient({ umkmList }: { umkmList: Umkm[] }) {

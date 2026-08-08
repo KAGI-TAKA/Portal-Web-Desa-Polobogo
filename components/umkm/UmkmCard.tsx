@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
 import type { Umkm } from "@/types/umkm";
@@ -57,11 +60,13 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
   const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20menemukan%20usaha%20Anda%20di%20Portal%20UMKM%20Polobogo.`;
 
   return (
-    <article
+    <motion.article
       className={[
         styles.card,
         variant === "featured" ? styles.featured : "",
       ].filter(Boolean).join(" ")}
+      whileHover={{ y: -4, scale: 1.01 }}
+      transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
     >
       {/* Foto */}
       <div className={styles.imageWrap}>
@@ -142,6 +147,6 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

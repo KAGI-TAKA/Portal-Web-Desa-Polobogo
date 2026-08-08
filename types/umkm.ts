@@ -1,7 +1,15 @@
 // types/umkm.ts
 // Type definitions untuk data UMKM yang berasal dari Google Sheets CSV
 
-export type KategoriUmkm = "kopi" | "kuliner" | "kerajinan" | "pertanian" | "jasa";
+export type KategoriUmkm =
+  | "kopi"
+  | "kuliner"
+  | "kerajinan"
+  | "pertanian"
+  | "peternakan"
+  | "retail"
+  | "agrowisata"
+  | "jasa";
 
 export type Umkm = {
   id: string;
@@ -30,24 +38,57 @@ export type PortalMeta = {
   tanggal_update: string;
 };
 
-// Kategori config dengan label dan warna netral
+// Kategori config dengan label dan warna
 export const KATEGORI_CONFIG: Record<
   KategoriUmkm,
   { label: string; warna: string; ikonName: string }
 > = {
-  kopi:       { label: "Kopi & Olahan",         warna: "#5C3A21", ikonName: "coffee" },
-  kuliner:    { label: "Kuliner",                warna: "#C0521F", ikonName: "utensils" },
-  kerajinan:  { label: "Kerajinan",              warna: "#6B5B95", ikonName: "sparkles" },
-  pertanian:  { label: "Pertanian & Peternakan", warna: "#2D6A4F", ikonName: "sprout" },
-  jasa:       { label: "Jasa & Lainnya",         warna: "#4A6080", ikonName: "wrench" },
+  kopi:       { label: "Kopi & Olahan",           warna: "#5C3A21", ikonName: "coffee"     },
+  kuliner:    { label: "Kuliner",                  warna: "#C0521F", ikonName: "utensils"   },
+  kerajinan:  { label: "Kerajinan",                warna: "#6B5B95", ikonName: "sparkles"   },
+  pertanian:  { label: "Pertanian",                warna: "#2D6A4F", ikonName: "sprout"     },
+  peternakan: { label: "Peternakan",               warna: "#4A7C59", ikonName: "sprout"     },
+  agrowisata: { label: "Pertanian & Agrowisata",   warna: "#1B6B3A", ikonName: "sprout"     },
+  retail:     { label: "Retail & Toko",            warna: "#2563A8", ikonName: "wrench"     },
+  jasa:       { label: "Jasa & Lainnya",           warna: "#4A6080", ikonName: "wrench"     },
 };
 
 /**
- * Safe helper to get category config with fallback for unknown categories or typos
+ * Normalisasi nilai kategori dari spreadsheet ke KategoriUmkm yang valid.
+ * Menangani berbagai variasi penulisan dari Google Sheets.
+ */
+export function normalizeKategori(raw?: string): KategoriUmkm {
+  const val = raw?.toLowerCase().trim() || "";
+
+  // Exact match dulu
+  if (val === "kopi")       return "kopi";
+  if (val === "kuliner")    return "kuliner";
+  if (val === "kerajinan")  return "kerajinan";
+  if (val === "pertanian")  return "pertanian";
+  if (val === "peternakan") return "peternakan";
+  if (val === "agrowisata") return "agrowisata";
+  if (val === "retail")     return "retail";
+  if (val === "jasa")       return "jasa";
+
+  // Fuzzy match untuk variasi penulisan dari spreadsheet
+  if (val.includes("kopi"))                           return "kopi";
+  if (val.includes("kuliner") || val.includes("makanan") || val.includes("minuman")) return "kuliner";
+  if (val.includes("kerajinan") || val.includes("craft") || val.includes("tangan")) return "kerajinan";
+  if (val.includes("agrowisata") || val.includes("wisata"))                         return "agrowisata";
+  if (val.includes("pertanian") || val.includes("tani") || val.includes("kebun"))   return "pertanian";
+  if (val.includes("peternakan") || val.includes("ternak") || val.includes("hewan")) return "peternakan";
+  if (val.includes("retail") || val.includes("toko") || val.includes("warung") || val.includes("dagang")) return "retail";
+
+  // Fallback
+  return "jasa";
+}
+
+/**
+ * Safe helper to get category config with fallback for unknown categories.
  */
 export function getKategoriInfo(kategori?: string) {
-  const key = (kategori?.toLowerCase().trim() || "jasa") as KategoriUmkm;
-  return KATEGORI_CONFIG[key] || KATEGORI_CONFIG.jasa;
+  const key = normalizeKategori(kategori);
+  return KATEGORI_CONFIG[key] ?? KATEGORI_CONFIG.jasa;
 }
 
 export const DUSUN_LIST = [

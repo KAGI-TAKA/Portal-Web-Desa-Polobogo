@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import styles from "./Nav.module.css";
 
 const NAV_LINKS = [
@@ -15,10 +16,10 @@ const NAV_LINKS = [
 
 export default function Nav() {
   const pathname = usePathname();
-  const [isScrolled, setIsScrolled]   = useState(false);
-  const [isHidden, setIsHidden]       = useState(false);
+  const [isScrolled, setIsScrolled]     = useState(false);
+  const [isHidden, setIsHidden]         = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const [lastScrollY, setLastScrollY]   = useState(0);
 
   const handleScroll = useCallback(() => {
     const currentY = window.scrollY;
@@ -32,9 +33,7 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  useEffect(() => {
-    setIsDrawerOpen(false);
-  }, [pathname]);
+  useEffect(() => { setIsDrawerOpen(false); }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = isDrawerOpen ? "hidden" : "";
@@ -43,15 +42,15 @@ export default function Nav() {
 
   const navClass = [
     styles.nav,
-    isScrolled  ? styles.scrolled  : "",
-    isHidden    ? styles.hidden    : "",
+    isScrolled ? styles.scrolled : "",
+    isHidden   ? styles.hidden   : "",
   ].filter(Boolean).join(" ");
 
   return (
     <>
       <header className={navClass} role="banner">
         <div className={styles.inner}>
-          {/* Logo Brand tanpa ikon cangkir kopi */}
+          {/* Logo Brand */}
           <Link href="/" className={styles.logo} aria-label="Portal UMKM Polobogo — Beranda">
             <svg className={styles.logoIconSvg} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/>
@@ -59,9 +58,7 @@ export default function Nav() {
               <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/>
               <path d="M2 7h20"/>
             </svg>
-            <span className={styles.logoText}>
-              Portal UMKM Polobogo
-            </span>
+            <span className={styles.logoText}>Portal UMKM Polobogo</span>
           </Link>
 
           {/* Desktop Links */}
@@ -98,50 +95,71 @@ export default function Nav() {
         </div>
       </header>
 
-      {/* Mobile Drawer */}
-      <div
-        id="mobile-drawer"
-        className={[styles.drawerOverlay, isDrawerOpen ? styles.drawerOverlayOpen : ""].join(" ")}
-        onClick={() => setIsDrawerOpen(false)}
-        aria-hidden={!isDrawerOpen}
-      />
-      <nav
-        className={[styles.drawer, isDrawerOpen ? styles.drawerOpen : ""].join(" ")}
-        aria-label="Menu mobile"
-        aria-hidden={!isDrawerOpen}
-      >
-        <div className={styles.drawerHeader}>
-          <span className={styles.drawerLogo}>
-            Portal UMKM Polobogo
-          </span>
-          <button
-            className={styles.drawerClose}
-            onClick={() => setIsDrawerOpen(false)}
-            aria-label="Tutup menu"
-          >
-            ✕
-          </button>
-        </div>
-        <ul className={styles.drawerLinks}>
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                className={[
-                  styles.drawerLink,
-                  pathname === link.href ? styles.drawerLinkActive : "",
-                ].filter(Boolean).join(" ")}
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className={styles.drawerFooter}>
-          <p>Portal UMKM Desa Polobogo</p>
-          <p>KKN GIAT 16 UNNES 2026</p>
-        </div>
-      </nav>
+      {/* Mobile Drawer — AnimatePresence for smooth enter/exit */}
+      <AnimatePresence>
+        {isDrawerOpen && (
+          <>
+            {/* Overlay */}
+            <motion.div
+              id="mobile-drawer-overlay"
+              className={styles.drawerOverlay}
+              style={{ pointerEvents: "auto" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.22 }}
+              onClick={() => setIsDrawerOpen(false)}
+              aria-hidden="true"
+            />
+
+            {/* Drawer Panel */}
+            <motion.nav
+              id="mobile-drawer"
+              className={styles.drawer}
+              aria-label="Menu mobile"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ duration: 0.30, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <div className={styles.drawerHeader}>
+                <span className={styles.drawerLogo}>Portal UMKM Polobogo</span>
+                <button
+                  className={styles.drawerClose}
+                  onClick={() => setIsDrawerOpen(false)}
+                  aria-label="Tutup menu"
+                >
+                  ✕
+                </button>
+              </div>
+              <ul className={styles.drawerLinks}>
+                {NAV_LINKS.map((link, i) => (
+                  <motion.li
+                    key={link.href}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.08 + i * 0.06, duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
+                  >
+                    <Link
+                      href={link.href}
+                      className={[
+                        styles.drawerLink,
+                        pathname === link.href ? styles.drawerLinkActive : "",
+                      ].filter(Boolean).join(" ")}
+                    >
+                      {link.label}
+                    </Link>
+                  </motion.li>
+                ))}
+              </ul>
+              <div className={styles.drawerFooter}>
+                <p>Portal UMKM Desa Polobogo</p>
+                <p>KKN GIAT 16 UNNES 2026</p>
+              </div>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }
