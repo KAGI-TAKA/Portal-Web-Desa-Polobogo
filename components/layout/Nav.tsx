@@ -33,8 +33,6 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [handleScroll]);
 
-  useEffect(() => { setIsDrawerOpen(false); }, [pathname]);
-
   useEffect(() => {
     document.body.style.overflow = isDrawerOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -142,6 +140,7 @@ export default function Nav() {
                   >
                     <Link
                       href={link.href}
+                      onClick={() => setIsDrawerOpen(false)}
                       className={[
                         styles.drawerLink,
                         pathname === link.href ? styles.drawerLinkActive : "",

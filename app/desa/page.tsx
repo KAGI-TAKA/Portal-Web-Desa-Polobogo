@@ -2,11 +2,29 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
   title: "Profil Desa Polobogo",
   description:
     "Profil resmi Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Informasi geografis, 9 dusun, batas wilayah, serta potensi pertanian dan agrowisata lereng Merbabu.",
+  alternates: {
+    canonical: "https://umkm-polobogo.vercel.app/desa",
+  },
+  openGraph: {
+    title: "Profil Desa Polobogo — Kecamatan Getasan, Kabupaten Semarang",
+    description:
+      "Informasi resmi geografis, 9 dusun, batas wilayah, serta potensi pertanian & agrowisata Desa Polobogo di lereng Gunung Merbabu.",
+    url: "https://umkm-polobogo.vercel.app/desa",
+    images: [
+      {
+        url: "/images/desa-hero.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Panorama Profil Desa Polobogo",
+      },
+    ],
+  },
 };
 
 const DUSUN_DATA = [
@@ -22,8 +40,36 @@ const DUSUN_DATA = [
 ];
 
 export default function DesaPage() {
+  const desaSchema = {
+    "@context": "https://schema.org",
+    "@type": "AdministrativeArea",
+    name: "Desa Polobogo",
+    description:
+      "Desa di Kecamatan Getasan, Kabupaten Semarang, Jawa Tengah. Luas wilayah 486.57 Ha dengan 9 dusun di lereng Gunung Merbabu.",
+    url: "https://umkm-polobogo.vercel.app/desa",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Polobogo",
+      addressRegion: "Kecamatan Getasan, Kabupaten Semarang, Jawa Tengah",
+      addressCountry: "ID",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: -7.3508,
+      longitude: 110.4552,
+      elevation: 700,
+    },
+    containsPlace: DUSUN_DATA.map((dusun) => ({
+      "@type": "Place",
+      name: `Dusun ${dusun.nama}`,
+      description: dusun.desc,
+    })),
+  };
+
   return (
     <main className={styles.main}>
+      <JsonLd data={desaSchema} />
+
       {/* Hero Header */}
       <section className={styles.heroSection}>
         <div className={styles.heroBg}>

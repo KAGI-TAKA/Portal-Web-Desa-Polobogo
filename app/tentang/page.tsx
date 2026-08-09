@@ -1,15 +1,49 @@
 import type { Metadata } from "next";
 import styles from "./page.module.css";
+import JsonLd from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Tentang Portal",
+  title: "Tentang Portal UMKM Polobogo",
   description:
     "Informasi pengembangan Portal UMKM Desa Polobogo oleh Tim KKN GIAT 16 UNNES 2026. Metodologi data, transparansi, dan kolaborasi warga desa.",
+  alternates: {
+    canonical: "https://umkm-polobogo.vercel.app/tentang",
+  },
+  openGraph: {
+    title: "Tentang Portal UMKM Desa Polobogo — KKN GIAT 16 UNNES 2026",
+    description:
+      "Inisiatif digitalisasi dan pemetaan potensi ekonomi UMKM Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang.",
+    url: "https://umkm-polobogo.vercel.app/tentang",
+    images: [
+      {
+        url: "/images/og-cover.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Tentang Portal UMKM Desa Polobogo",
+      },
+    ],
+  },
 };
 
 export default function TentangPage() {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "Tentang Portal UMKM Desa Polobogo",
+    description:
+      "Program pengabdian masyarakat dan digitalisasi UMKM Desa Polobogo oleh Tim KKN GIAT 16 Universitas Negeri Semarang (UNNES) 2026.",
+    url: "https://umkm-polobogo.vercel.app/tentang",
+    publisher: {
+      "@type": "EducationalOrganization",
+      name: "KKN GIAT 16 Universitas Negeri Semarang (UNNES)",
+      url: "https://unnes.ac.id",
+    },
+  };
+
   return (
     <main className={styles.main}>
+      <JsonLd data={aboutSchema} />
+
       {/* Header */}
       <section className={styles.headerSection}>
         <div className="container">
@@ -63,7 +97,7 @@ export default function TentangPage() {
               <div className={styles.sectionBlock}>
                 <h3 className={styles.blockTitle}>📋 Metodologi Pengumpulan Data</h3>
                 <p className={styles.p}>
-                  Data UMKM dalam portal ini dikumpulkan melalui **survei lapangan langsung** ke 9 dusun di Desa Polobogo pada bulan Juli 2026. Setiap data telah diverifikasi bersama pemilik usaha dan tokoh masyarakat setempat.
+                  Data UMKM dalam portal ini dikumpulkan melalui <strong>survei lapangan langsung</strong> ke 9 dusun di Desa Polobogo pada bulan Juli 2026. Setiap data telah diverifikasi bersama pemilik usaha dan tokoh masyarakat setempat.
                 </p>
               </div>
 
