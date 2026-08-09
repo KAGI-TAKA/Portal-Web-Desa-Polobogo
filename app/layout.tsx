@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   authors: [{ name: "KKN GIAT 16 UNNES 2026" }],
   creator: "KKN GIAT 16 UNNES 2026",
   publisher: "Desa Polobogo",
+  verification: {
+    google: "google9c3cef47c9b03f05",
+  },
   other: {
     "geo.region": "ID-JT",
     "geo.placename": "Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang",
