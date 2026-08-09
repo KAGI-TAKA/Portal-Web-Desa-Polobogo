@@ -7,13 +7,13 @@ export const metadata: Metadata = {
   description:
     "Informasi pengembangan Portal UMKM Desa Polobogo oleh Tim KKN GIAT 16 UNNES 2026. Metodologi data, transparansi, dan kolaborasi warga desa.",
   alternates: {
-    canonical: "https://umkm-polobogo.vercel.app/tentang",
+    canonical: "/tentang",
   },
   openGraph: {
     title: "Tentang Portal UMKM Desa Polobogo — KKN GIAT 16 UNNES 2026",
     description:
       "Inisiatif digitalisasi dan pemetaan potensi ekonomi UMKM Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang.",
-    url: "https://umkm-polobogo.vercel.app/tentang",
+    url: "/tentang",
     images: [
       {
         url: "/images/og-cover.jpg",

@@ -5,6 +5,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import JsonLd from "@/components/seo/JsonLd";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,7 +21,7 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
-const siteUrl = "https://umkm-polobogo.vercel.app";
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

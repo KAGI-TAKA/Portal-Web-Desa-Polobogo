@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Profil resmi Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Informasi geografis, 9 dusun, batas wilayah, serta potensi pertanian dan agrowisata lereng Merbabu.",
   alternates: {
-    canonical: "https://umkm-polobogo.vercel.app/desa",
+    canonical: "/desa",
   },
   openGraph: {
     title: "Profil Desa Polobogo — Kecamatan Getasan, Kabupaten Semarang",
     description:
       "Informasi resmi geografis, 9 dusun, batas wilayah, serta potensi pertanian & agrowisata Desa Polobogo di lereng Gunung Merbabu.",
-    url: "https://umkm-polobogo.vercel.app/desa",
+    url: "/desa",
     images: [
       {
         url: "/images/desa-hero.jpg",

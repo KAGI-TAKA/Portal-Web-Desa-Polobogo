@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://umkm-polobogo.vercel.app";
+  const baseUrl = getSiteUrl();
   const lastModified = new Date();
 
   return [
     {
-      url: baseUrl,
+      url: `${baseUrl}/`,
       lastModified,
       changeFrequency: "daily",
       priority: 1.0,

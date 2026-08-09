@@ -9,13 +9,13 @@ export const metadata: Metadata = {
   description:
     "Peta interaktif sebaran lokasi UMKM Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Cari lokasi usaha langsung di peta dengan koordinat presisi.",
   alternates: {
-    canonical: "https://umkm-polobogo.vercel.app/peta",
+    canonical: "/peta",
   },
   openGraph: {
     title: "Peta Interaktif UMKM Desa Polobogo — Getasan, Semarang",
     description:
       "Peta geografis sebaran lokasi UMKM & potensi desa di Desa Polobogo, lereng Gunung Merbabu. Dilengkapi navigasi rute Google Maps.",
-    url: "https://umkm-polobogo.vercel.app/peta",
+    url: "/peta",
     images: [
       {
         url: "/images/og-cover.jpg",

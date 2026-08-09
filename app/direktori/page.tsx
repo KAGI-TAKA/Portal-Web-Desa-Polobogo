@@ -10,13 +10,13 @@ export const metadata: Metadata = {
   description:
     "Jelajahi seluruh UMKM lokal di Desa Polobogo, Kecamatan Getasan, Kabupaten Semarang. Cari produk kopi, agrowisata, kuliner, kerajinan, dan jasa warga.",
   alternates: {
-    canonical: "https://umkm-polobogo.vercel.app/direktori",
+    canonical: "/direktori",
   },
   openGraph: {
     title: "Direktori UMKM Desa Polobogo — Kecamatan Getasan, Kabupaten Semarang",
     description:
       "Katalog lengkap usaha mikro, kecil, dan menengah Desa Polobogo. Temukan Kopi Djimpit, Agrowisata Kuncen, Boemisora, dan produk lokal lainnya.",
-    url: "https://umkm-polobogo.vercel.app/direktori",
+    url: "/direktori",
     images: [
       {
         url: "/images/og-cover.jpg",
