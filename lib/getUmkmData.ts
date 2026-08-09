@@ -22,7 +22,7 @@ const FALLBACK_DATA: Umkm[] = [
     lat: -7.3520,
     lng: 110.4530,
     kontak_wa: "6283842082976",
-    foto_url: "/images/kopi-djimpit-main.jpg",
+    foto_url: "/images/umkm-placeholder.jpg",
     aktif: true,
     gmaps_url: "",
   },
@@ -35,7 +35,7 @@ const FALLBACK_DATA: Umkm[] = [
  * - Dengan kutip: "https://cdn.example.com/foto.jpg"
  * - Formula HYPERLINK: =HYPERLINK("url","text") → ambil url-nya
  */
-function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-main.jpg"): string {
+function sanitizeFotoUrl(url?: string, defaultFallback = "/images/umkm-placeholder.jpg"): string {
   if (!url) return defaultFallback;
   let trimmed = url.trim();
 

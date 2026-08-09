@@ -61,7 +61,7 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
   const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20menemukan%20usaha%20Anda%20di%20Portal%20UMKM%20Polobogo.`;
 
   // Fallback jika URL gambar eksternal gagal dimuat (CDN down, expired, dll)
-  const FALLBACK_IMG = "/images/kopi-djimpit-main.jpg";
+  const FALLBACK_IMG = "/images/umkm-placeholder.jpg";
   const [imgSrc, setImgSrc] = useState(
     umkm.foto_url && umkm.foto_url.length > 0 ? umkm.foto_url : FALLBACK_IMG
   );
