@@ -197,33 +197,73 @@ function parseRow(values: string[], colMap: ColumnIndexMap): Umkm | null {
 }
 
 /**
+ * Parse CSV string menjadi array of string[][].
+ * Implementasi RFC 4180 yang benar — parse karakter per karakter
+ * sehingga field yang mengandung newline (multi-baris di Google Sheets)
+ * tidak memecah baris data dan menyebabkan kolom geser.
+ */
+function parseRawCsv(csv: string): string[][] {
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let current = "";
+  let inQuotes = false;
+  const len = csv.length;
+
+  for (let i = 0; i < len; i++) {
+    const ch = csv[i];
+
+    if (inQuotes) {
+      if (ch === '"') {
+        // Escaped quote: "" di dalam quoted field → satu literal "
+        if (csv[i + 1] === '"') {
+          current += '"';
+          i++;
+        } else {
+          // Tutup quoted field
+          inQuotes = false;
+        }
+      } else {
+        // Newline di dalam quoted field → bagian dari nilai, BUKAN akhir baris
+        current += ch;
+      }
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ',') {
+        row.push(current);
+        current = "";
+      } else if (ch === '\r') {
+        // Handle \r\n sebagai satu line ending
+        if (csv[i + 1] === '\n') i++;
+        row.push(current);
+        current = "";
+        if (row.length > 0) rows.push(row);
+        row = [];
+      } else if (ch === '\n') {
+        row.push(current);
+        current = "";
+        if (row.length > 0) rows.push(row);
+        row = [];
+      } else {
+        current += ch;
+      }
+    }
+  }
+
+  // Flush sisa terakhir
+  if (current || row.length > 0) {
+    row.push(current);
+    if (row.some(v => v.trim())) rows.push(row);
+  }
+
+  return rows;
+}
+
+/**
  * Parse CSV string menjadi array of Umkm.
  */
 function parseCsv(csv: string): Umkm[] {
-  const rows: string[][] = [];
-  const lines = csv.split(/\r?\n/);
-
-  for (const line of lines) {
-    if (!line.trim()) continue;
-
-    const values: string[] = [];
-    let current = "";
-    let inQuotes = false;
-
-    for (let i = 0; i < line.length; i++) {
-      const char = line[i];
-      if (char === '"') {
-        inQuotes = !inQuotes;
-      } else if (char === "," && !inQuotes) {
-        values.push(current);
-        current = "";
-      } else {
-        current += char;
-      }
-    }
-    values.push(current);
-    rows.push(values);
-  }
+  const rows = parseRawCsv(csv);
 
   if (rows.length === 0) return [];
 
