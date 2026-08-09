@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "motion/react";
 import Link from "next/link";
 import Image from "next/image";
@@ -59,6 +60,12 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
   const kategori = getKategoriInfo(umkm.kategori);
   const waLink = `https://wa.me/${umkm.kontak_wa}?text=Halo%20${encodeURIComponent(umkm.nama)}%2C%20saya%20menemukan%20usaha%20Anda%20di%20Portal%20UMKM%20Polobogo.`;
 
+  // Fallback jika URL gambar eksternal gagal dimuat (CDN down, expired, dll)
+  const FALLBACK_IMG = "/images/kopi-djimpit-main.jpg";
+  const [imgSrc, setImgSrc] = useState(
+    umkm.foto_url && umkm.foto_url.length > 0 ? umkm.foto_url : FALLBACK_IMG
+  );
+
   return (
     <motion.article
       className={[
@@ -71,7 +78,7 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
       {/* Foto */}
       <div className={styles.imageWrap}>
         <Image
-          src={umkm.foto_url || "/images/kunci-main.jpg"}
+          src={imgSrc}
           alt={`Foto ${umkm.nama}`}
           fill
           sizes={variant === "featured"
@@ -79,6 +86,7 @@ export default function UmkmCard({ umkm, variant = "default" }: Props) {
             : "(max-width: 768px) 100vw, 33vw"
           }
           className={styles.image}
+          onError={() => setImgSrc(FALLBACK_IMG)}
         />
         {/* Badge kategori dengan ikon SVG */}
         <span className={`${styles.badge} badge badge--${umkm.kategori}`}>

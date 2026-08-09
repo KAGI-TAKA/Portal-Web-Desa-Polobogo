@@ -30,10 +30,27 @@ const FALLBACK_DATA: Umkm[] = [
 
 /**
  * Validasi URL foto.
+ * Menangani berbagai format yang mungkin keluar dari Google Sheets CSV:
+ * - URL biasa: https://cdn.example.com/foto.jpg
+ * - Dengan kutip: "https://cdn.example.com/foto.jpg"
+ * - Formula HYPERLINK: =HYPERLINK("url","text") → ambil url-nya
  */
 function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-main.jpg"): string {
   if (!url) return defaultFallback;
-  const trimmed = url.trim();
+  let trimmed = url.trim();
+
+  // Strip kutip terluar jika ada (sisa parsing CSV)
+  if (trimmed.startsWith('"') && trimmed.endsWith('"')) {
+    trimmed = trimmed.slice(1, -1);
+  }
+
+  // Handle Google Sheets HYPERLINK formula: =HYPERLINK("url","display")
+  // atau format dengan escaped quotes: =HYPERLINK(""url"",""display"")
+  const hyperlinkMatch = trimmed.match(/=HYPERLINK\(["]{1,2}([^",]+)["]{1,2}/i);
+  if (hyperlinkMatch) {
+    trimmed = hyperlinkMatch[1].trim();
+  }
+
   if (
     !trimmed ||
     trimmed.includes("...") ||
@@ -44,8 +61,9 @@ function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-m
   ) {
     return defaultFallback;
   }
+
   if (trimmed.startsWith("/")) return trimmed;
-  
+
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
     try {
       const parsed = new URL(trimmed);
@@ -58,6 +76,7 @@ function sanitizeFotoUrl(url?: string, defaultFallback = "/images/kopi-djimpit-m
     }
   }
   return defaultFallback;
+
 }
 
 /**
