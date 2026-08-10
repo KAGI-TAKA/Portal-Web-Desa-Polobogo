@@ -101,22 +101,6 @@ export default function TentangPage() {
                 </p>
               </div>
 
-              {/* Form Tambah UMKM */}
-              <div className={styles.ctaBox}>
-                <h3 className={styles.ctaTitle}>Usaha Anda Belum Terdaftar?</h3>
-                <p className={styles.ctaDesc}>
-                  Jika Anda memiliki UMKM di Desa Polobogo dan ingin ditampilkan di portal ini, silakan hubungi tim pengelola desa atau kirim pesan WhatsApp.
-                </p>
-                <a
-                  href="https://wa.me/6283842082976?text=Halo%2C%20saya%20pemilik%20UMKM%20di%20Polobogo%20dan%20ingin%20mendaftarkan%20usaha%20saya."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--wa"
-                >
-                  Hubungi Pengelola via WhatsApp
-                </a>
-              </div>
-
             </div>
 
             {/* Right Sidebar */}

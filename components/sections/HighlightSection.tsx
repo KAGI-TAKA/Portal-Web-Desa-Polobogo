@@ -47,24 +47,6 @@ export default function HighlightSection({ umkmList }: Props) {
             Belum ada UMKM reguler lainnya. Tambahkan baris baru di Google Sheets.
           </div>
         )}
-
-        {/* Bottom Call to Action */}
-        <div className={styles.bottomCta}>
-          <div className={styles.ctaContent}>
-            <h3 className={styles.ctaTitle}>Ingin Usaha Anda Ditampilkan di Portal Ini?</h3>
-            <p className={styles.ctaDesc}>
-              Daftarkan UMKM Desa Polobogo Anda ke direktori digital ini secara gratis.
-            </p>
-          </div>
-          <a
-            href="https://wa.me/6283842082976?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20ke%20Portal%20Polobogo."
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn--primary"
-          >
-            Daftarkan UMKM Sekarang
-          </a>
-        </div>
       </div>
     </section>
   );

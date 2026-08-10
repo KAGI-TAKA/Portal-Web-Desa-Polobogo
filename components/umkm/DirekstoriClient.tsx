@@ -152,22 +152,6 @@ export default function DirekstoriClient({ umkmList }: Props) {
           </button>
         </div>
       )}
-
-      {/* CTA Banner */}
-      <div className={styles.ctaBanner}>
-        <div className={styles.ctaText}>
-          <p className={styles.ctaTitle}>Punya usaha di Desa Polobogo?</p>
-          <p className={styles.ctaDesc}>Daftarkan UMKM Anda dan dapatkan visibilitas lebih luas secara gratis.</p>
-        </div>
-        <a
-          href="https://wa.me/6283842082976?text=Halo%2C%20saya%20ingin%20mendaftarkan%20UMKM%20saya%20ke%20Portal%20Polobogo."
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn--primary"
-        >
-          Daftarkan Sekarang
-        </a>
-      </div>
     </>
   );
 }

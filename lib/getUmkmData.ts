@@ -295,7 +295,7 @@ export async function getUmkmData(): Promise<Umkm[]> {
 
   try {
     const res = await fetch(csvUrl, {
-      next: { revalidate: 300 },
+      cache: "no-store",
     });
 
     if (!res.ok) {
